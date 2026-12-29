@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>So Coco — La Mie en Rose · Film Démo (maquette non officielle)</title>
+<meta name="description" content="Maquette démo non officielle — So Coco, pâtisserie-boulangerie, 2 rue Lamoricière, 44100 Nantes. Entièrement personnalisable.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Pâtisserie Boulangerie So Coco - La Mie en Rose","address":{"@type":"PostalAddress","streetAddress":"2 Rue Lamoricière","postalCode":"44100","addressLocality":"Nantes","addressCountry":"FR"},"telephone":"+33240204796","sameAs":["https://www.instagram.com/sococo.nantes/"],"openingHours":["Mo-Fr 07:00-19:30","Sa 07:30-14:00"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"137"}}</script>
+<style>
+:root{--cream:#f7ead9;--rose:#e8a2b4;--rose2:#c96f8a;--ember:#e07a2f;--char:#241a16;--brown:#5b3a2a;--paper:#fff8ec}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--char);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+h1,h2,.poster{font-family:'Arial Narrow',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:.88;font-weight:900}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.film{position:relative}
+.chapter{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:8vh 7vw;overflow:hidden}
+.js .chapter{position:sticky;top:0;height:100svh}
+.kicker{font-family:'Arial Narrow',sans-serif;letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;color:var(--rose)}
+.big{font-size:clamp(3.2rem,11vw,10rem)} .big span{display:inline-block}
+.sub{max-width:34rem;font-size:clamp(1rem,2vw,1.25rem);line-height:1.55;margin-top:1.2rem}
+.hint{position:absolute;bottom:4vh;left:7vw;font-family:'Arial Narrow',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;opacity:.8}
+/* Ch0 oven */
+#ch0{background:radial-gradient(ellipse at 50% 85%,#7a3410 0,#3a1d10 45%,#17100c 75%)}
+.oven{position:absolute;inset:auto 50% 6vh auto;transform:translateX(50%);width:min(72vw,640px);height:52vh;border:10px solid #0d0906;border-radius:18px 18px 6px 6px;background:linear-gradient(#2b1608,#120a05);overflow:hidden;box-shadow:0 40px 90px #000c}
+.oven .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,#ffb347,#e07a2f 45%,transparent 75%);opacity:var(--glow,.15);transition:opacity .1s}
+.oven .door{position:absolute;left:0;right:0;bottom:0;height:calc((1 - var(--open,0))*100%);background:repeating-linear-gradient(0deg,#1c130d 0 26px,#241811 26px 52px);border-top:6px solid #000}
+.oven .loaves{position:absolute;bottom:12%;left:8%;right:8%;display:flex;justify-content:space-around;font-size:clamp(2rem,6vw,4rem);filter:drop-shadow(0 10px 14px #000)}
+.steam{position:absolute;bottom:38%;width:14px;height:14px;border-radius:50%;background:#fff8;filter:blur(6px);animation:rise 3.4s ease-in infinite}
+@keyframes rise{to{transform:translateY(-46vh) translateX(30px) scale(3);opacity:0}}
+#ch0 .big{position:relative;z-index:2;text-shadow:0 6px 40px #000}
+/* Ch1 dough */
+#ch1{background:linear-gradient(160deg,#f3dfc4,#e8c39a 55%,#d9a06b);color:var(--char)}
+.dough{position:absolute;right:-8vw;top:50%;width:62vmin;height:62vmin;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff3dd,#ecd3ac 55%,#cfa06e);box-shadow:inset -30px -40px 80px #b57f47aa,0 50px 80px #8a5a2e66;transform:translateY(-50%) scale(var(--ds,1)) rotate(var(--dr,0deg))}
+.flour{position:absolute;border-radius:50%;background:#fffdf6;opacity:.85;filter:blur(2px)}
+/* Ch2 conveyor */
+#ch2{background:linear-gradient(#2a1a12,#17100c)}
+.track{position:absolute;left:0;right:0;top:56%;height:16vh;background:repeating-linear-gradient(90deg,#3d281a 0 70px,#332114 70px 140px);border-block:6px solid #0d0906;transform:perspective(700px) rotateX(38deg);transform-origin:top}
+.belt{display:flex;gap:4vw;padding:0 6vw;margin-top:6vh;transform:translateX(var(--belt,0px));will-change:transform}
+.item{flex:0 0 auto;width:min(56vw,250px);text-align:center;position:relative}
+.item .art{font-size:clamp(4.5rem,13vw,8.5rem);line-height:1;filter:drop-shadow(0 26px 22px #000a);transition:transform .35s}
+.item:hover .art{transform:translateY(-12px) rotate(-4deg) scale(1.06)}
+.item h3{font-family:'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-top:.6rem;font-size:1.15rem}
+.item p{opacity:.75;font-size:.9rem}.price{color:var(--rose);font-weight:bold}
+.add{position:absolute;top:-6px;right:6px;width:52px;height:52px;border-radius:50%;border:3px solid var(--cream);background:var(--ember);color:#fff;font-size:1.7rem;line-height:1;box-shadow:0 10px 24px #0009;transition:transform .2s}
+.add:hover{transform:scale(1.15) rotate(90deg)} .add.done{background:#4c8a4c;transform:rotate(0) scale(1.1)}
+/* Ch3 subtitles */
+#ch3{background:linear-gradient(200deg,#4a2c22,#241a16 70%)}
+.portrait{position:absolute;right:6vw;top:14vh;width:min(38vw,360px);aspect-ratio:3/4;border-radius:180px 180px 14px 14px;background:radial-gradient(circle at 50% 30%,#f2c9a4 0 18%,transparent 19%),linear-gradient(#e8a2b4,#c96f8a);display:grid;place-items:end center;padding:1.2rem;text-align:center;box-shadow:0 40px 80px #000a}
+.portrait b{font-family:'Arial Narrow',sans-serif;letter-spacing:.15em;text-transform:uppercase;background:#000a;padding:.4rem .8rem;border-radius:99px}
+.subtitle{position:absolute;left:50%;transform:translateX(-50%);bottom:7vh;width:min(92vw,860px);text-align:center;background:#000c;padding:1rem 1.4rem;border-radius:10px;font-size:clamp(1.05rem,2.6vw,1.6rem);line-height:1.4}
+.subtitle small{display:block;opacity:.7;font-size:.8rem;margin-top:.4rem;letter-spacing:.12em;text-transform:uppercase}
+.rating{font-size:clamp(2.4rem,7vw,5rem);color:var(--rose)}
+/* Ch4 credits */
+#ch4{background:#100b08;text-align:center;align-items:center}
+.credits{transform:translateY(var(--cred,0px));display:grid;gap:1.1rem;justify-items:center}
+.credits .role{font-family:'Arial Narrow',sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--rose);font-size:.8rem}
+.credits a{color:var(--cream)}
+footer{padding:2rem 7vw 7rem;background:#100b08;font-size:.85rem;opacity:.85;text-align:center}
+/* tray */
+#tray{position:fixed;left:14px;bottom:14px;z-index:60;width:178px;padding:10px 12px 12px;border:0;border-radius:8px;color:var(--char);background:linear-gradient(#a9744a,#8a5a36);box-shadow:0 18px 40px #000b,inset 0 0 0 4px #6f4526;text-align:left;transform:rotate(-2deg)}
+#tray .liner{background:repeating-linear-gradient(45deg,var(--paper) 0 12px,#f3e2c8 12px 24px);border-radius:5px;padding:8px 10px;min-height:56px}
+#tray b{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:.95rem;display:block}
+#tray span{font-family:'Segoe Print','Comic Sans MS',cursive;font-size:.85rem}
+#tray.bump{animation:bump .45s}@keyframes bump{40%{transform:rotate(2deg) scale(1.07)}}
+.fly{position:fixed;z-index:70;font-size:3rem;pointer-events:none;transition:all .75s cubic-bezier(.3,-.2,.3,1)}
+/* timeline */
+#timeline{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:60;display:grid;gap:14px;justify-items:center}
+#timeline::before{content:"";position:absolute;top:-8px;bottom:-8px;width:2px;background:#ffffff44}
+#timeline button{position:relative;width:15px;height:15px;border-radius:50%;border:2px solid var(--cream);background:transparent;padding:0}
+#timeline button[aria-current="true"]{background:var(--ember);transform:scale(1.35)}
+#sound{position:fixed;top:14px;right:14px;z-index:60;background:#000a;color:var(--cream);border:1px solid #fff6;border-radius:99px;padding:.45rem .9rem;font-family:'Arial Narrow',sans-serif;letter-spacing:.15em;text-transform:uppercase;font-size:.75rem}
+/* receipt */
+#receipt{position:fixed;inset:0;z-index:80;background:#140d09e8;display:none;place-items:center;padding:4vh 4vw}
+#receipt.open{display:grid}
+.paper{background:var(--paper);color:var(--char);width:min(94vw,480px);max-height:92svh;overflow:auto;padding:2rem 1.6rem;font-family:'Courier New',monospace;box-shadow:0 40px 90px #000;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.paper h2{text-align:center;font-size:1.6rem}.paper hr{border:0;border-top:2px dashed #999;margin:1rem 0}
+.line{display:flex;align-items:center;gap:.6rem;padding:.45rem 0}.line b{flex:1}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--char);background:#fff}
+.paper .cta{display:block;width:100%;padding:.9rem;margin-top:1rem;border:0;border-radius:8px;background:var(--rose2);color:#fff;font-weight:bold;text-align:center;text-decoration:none}
+.paper .ghost{background:transparent;color:var(--char);border:1.5px dashed #999}
+.note{font-size:.78rem;opacity:.75;margin-top:.7rem;line-height:1.45}
+@media(max-width:640px){.chapter{padding:7vh 6vw 16vh}.portrait{opacity:.35;right:-14vw;top:8vh}.belt{gap:9vw}.item{width:62vw}#tray{width:150px}.subtitle{bottom:15vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .chapter{position:relative;height:auto;min-height:100svh}.steam{animation:none;display:none}*{transition:none!important;animation:none!important}}
+</style></head><body>
+<button id="sound" aria-pressed="true">Son : on</button>
+<nav id="timeline" aria-label="Chapitres du film"></nav>
+<main class="film" id="film">
+<section class="chapter" id="ch0" aria-label="Chapitre 0 — L'aube, le four s'ouvre">
+ <p class="kicker">Chapitre 0 · 7h00 · Nantes</p>
+ <h1 class="big" data-split>So Coco</h1>
+ <p class="poster" style="font-size:clamp(1.4rem,4vw,2.6rem);color:var(--rose)">La Mie en Rose — so nantaise !</p>
+ <p class="sub">Pâtisserie-boulangerie artisanale de Chloé Béliard, 2 rue Lamoricière. Faites défiler : le four s'ouvre, le film commence.</p>
+ <div class="oven" aria-hidden="true"><div class="glow"></div><div class="loaves"><span>🥖</span><span>🍞</span><span>🥐</span></div><div class="door"></div></div>
+ <p class="hint">↓ Scroll — la porte du four s'ouvre</p>
+</section>
+<section class="chapter" id="ch1" aria-label="Chapitre 1 — La pâte">
+ <div class="dough" aria-hidden="true"></div>
+ <p class="kicker" style="color:var(--brown)">Chapitre 1 · Les mains</p>
+ <h2 class="big" data-split>Façonné<br>chaque matin</h2>
+ <p class="sub">Pains, viennoiseries, sandwiches et pâtisseries faits maison — « des produits faits maisons qui sont délicieux et originaux », disent les clientes et clients sur Google.</p>
+ <p class="hint" style="color:var(--brown)">La pâte gonfle au fil du scroll</p>
+</section>
+<section class="chapter" id="ch2" aria-label="Chapitre 2 — Le tapis des douceurs, touchez + pour ajouter au plateau">
+ <p class="kicker">Chapitre 2 · Le tapis roulant</p>
+ <h2 class="big" style="font-size:clamp(2.6rem,8vw,6.5rem)" data-split>À vous de choisir</h2>
+ <p class="sub">Touchez le <b>+</b> sur une douceur : elle s'envole vers votre plateau en bois, en bas à gauche.</p>
+ <div class="track" aria-hidden="true"></div>
+ <div class="belt" id="belt"></div>
+</section>
+<section class="chapter" id="ch3" aria-label="Chapitre 3 — La pâtissière et les avis">
+ <div class="portrait" aria-hidden="true"><b>Chloé Béliard · fondatrice</b></div>
+ <p class="kicker">Chapitre 3 · Les sous-titres</p>
+ <p class="rating poster">4,8/5 ★</p>
+ <p class="sub">137 avis Google (relevé le 23/12/2026). Leurs mots défilent en sous-titres, comme au cinéma.</p>
+ <div class="subtitle" id="subtitle" aria-live="polite"></div>
+</section>
+<section class="chapter" id="ch4" aria-label="Chapitre 4 — Générique, nous trouver">
+ <div class="credits" id="credits">
+  <p class="role">Générique · Nous trouver</p>
+  <h2 class="big" style="font-size:clamp(2.6rem,8vw,6rem)">So Coco</h2>
+  <p>2 rue Lamoricière, 44100 Nantes<br>Quartier Bon Port</p>
+  <p class="role">Horaires</p><p>Lundi – vendredi · 7h00 – 19h30<br>Samedi · 7h30 – 14h00<br>Dimanche · fermé</p>
+  <p class="role">Contact</p>
+  <p><a href="tel:+33240204796">02 40 20 47 96</a><br><a href="https://www.instagram.com/sococo.nantes/" rel="noopener">@sococo.nantes sur Instagram</a></p>
+  <p class="role">Avec</p><p>Chloé Béliard, pâtissière &amp; boulangère<br>et toute l'équipe So Coco</p>
+  <p style="opacity:.7">Email &amp; WhatsApp : à confirmer avec la boutique<br>(non publiés publiquement à ce jour)</p>
+ </div>
+</section>
+</main>
+<footer>Maquette démo — site non officiel, entièrement personnalisable selon vos envies. Photos de la boutique : à intégrer depuis @sococo.nantes avec l'accord de So Coco (aucune photo de stock présentée comme la leur). Prix marqués * : exemples de démo, à confirmer.</footer>
+
+<button id="tray" aria-label="Ouvrir mon plateau"><span class="liner"><b>Mon plateau</b><span id="trayTxt">vide — touchez un +</span></span></button>
+
+<div id="receipt" role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+ <div class="paper">
+  <h2 id="rcTitle">SO COCO</h2><p style="text-align:center">La Mie en Rose · Nantes<br>— ticket de plateau (démo) —</p><hr>
+  <div id="lines"></div><hr>
+  <p style="display:flex;justify-content:space-between;font-size:1.15rem"><b>Total estimé*</b><b id="total">0,00 €</b></p>
+  <p class="note">* Prix d'exemple pour la maquette, à confirmer avec la boutique. Rien n'est envoyé : le bouton prépare seulement le texte de commande.</p>
+  <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Préparer ma commande WhatsApp</a>
+  <p class="note">⚠ Numéro WhatsApp de So Coco non publié publiquement — lien à brancher sur leur vrai numéro après confirmation. En attendant : 02 40 20 47 96 ou Instagram @sococo.nantes.</p>
+  <button class="cta ghost" id="undo">↩ Annuler le dernier ajout</button>
+  <button class="cta ghost" id="close">Fermer le ticket ✕</button>
+ </div>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* split titles */
+$$('[data-split]').forEach(el=>{el.innerHTML=el.innerHTML.split(/(<br>)/).map(p=>p==='<br>'?p:[...p].map(c=>c===' '?' ':`<span>${c}</span>`).join('')).join('')});
+/* products — names sourced from reviews/Instagram; prices demo placeholders flagged * */
+const PRODUCTS=[
+ {id:'flan',art:'🍮',name:'Flan pâtissier',desc:'« Époustouflés par le flan » — avis Google',price:4.50},
+ {id:'chausson',art:'🥟',name:'Chausson aux pommes',desc:'« L’un des meilleurs de Nantes » — avis Google',price:2.80},
+ {id:'cheese',art:'🍰',name:'Cheesecake',desc:'Cité dans les avis Google',price:4.90},
+ {id:'nantais',art:'🎂',name:'Gâteau nantais',desc:'Le classique qui voyage en train — avis Google',price:5.50},
+ {id:'baguette',art:'🥖',name:'Baguette',desc:'Vitrine pains So Coco (Instagram)',price:1.30},
+ {id:'campagne',art:'🍞',name:'Pain de campagne',desc:'Étiquette vitrine 2,50 € vue sur Instagram*',price:2.50},
+];
+const belt=$('#belt');
+belt.innerHTML=PRODUCTS.map(p=>`<article class="item"><div class="art" aria-hidden="true">${p.art}</div>
+<button class="add" data-add="${p.id}" aria-label="Ajouter ${p.name} au plateau">+</button>
+<h3>${p.name}</h3><p>${p.desc}</p><p class="price">${p.price.toFixed(2).replace('.',',')} €*</p></article>`).join('');
+/* steam particles capped */
+if(!reduced){const ov=$('.oven');for(let i=0;i<7;i++){const s=document.createElement('span');s.className='steam';s.style.left=(18+i*11)+'%';s.style.animationDelay=(i*.5)+'s';ov.appendChild(s)}}
+/* sound: only add pop + two-note chime, default ON after first interaction */
+let soundOn=true,actx=null;
+$('#sound').onclick=e=>{soundOn=!soundOn;e.target.textContent='Son : '+(soundOn?'on':'off');e.target.setAttribute('aria-pressed',soundOn)};
+function chime(){if(!soundOn)return;try{actx=actx||new(window.AudioContext||webkitAudioContext)();const t=actx.currentTime;
+ [[660,0],[880,.12]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.16,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.45);
+ o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.5)})}catch(e){}}
+/* cart */
+const cart=new Map(),history=[];
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+function render(){
+ const n=[...cart.values()].reduce((a,b)=>a+b,0),tot=[...cart].reduce((a,[id,q])=>a+PRODUCTS.find(p=>p.id===id).price*q,0);
+ $('#trayTxt').textContent=n?`${n} douceur${n>1?'s':''} · ${eur(tot)}* — toucher pour le ticket`:'vide — touchez un +';
+ $('#lines').innerHTML=n?[...cart].map(([id,q])=>{const p=PRODUCTS.find(x=>x.id===id);return `<div class="line"><span>${p.art}</span><b>${p.name}<br><small>${eur(p.price)}*</small></b>
+ <span class="qty"><button data-dec="${id}" aria-label="Retirer un ${p.name}">−</button> ${q} <button data-inc="${id}" aria-label="Ajouter un ${p.name}">+</button></span><b>${eur(p.price*q)}</b></div>`}).join('')
+ :'<p style="text-align:center">Plateau vide… le tapis du chapitre 2 vous attend.</p>';
+ $('#total').textContent=eur(tot);
+ const txt=encodeURIComponent('Bonjour So Coco ! Je voudrais commander :\n'+[...cart].map(([id,q])=>`• ${q} × ${PRODUCTS.find(p=>p.id===id).name}`).join('\n')+`\nTotal estimé (démo) : ${eur(tot)}\nMerci !`);
+ $('#wa').href='https://wa.me/?text='+txt; /* placeholder: no public WhatsApp number — flagged in UI */
+ $$('[data-inc]').forEach(b=>b.onclick=()=>add(b.dataset.inc,null,false));
+ $$('[data-dec]').forEach(b=>b.onclick=()=>{const id=b.dataset.dec,q=(cart.get(id)||0)-1;q>0?cart.set(id,q):cart.delete(id);render()});
+}
+function add(id,btn,fly=true){
+ cart.set(id,(cart.get(id)||0)+1);history.push(id);render();chime();
+ const tray=$('#tray');tray.classList.remove('bump');void tray.offsetWidth;tray.classList.add('bump');
+ if(btn){btn.textContent='✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='+';btn.classList.remove('done')},900);
+  if(fly&&!reduced){const p=PRODUCTS.find(x=>x.id===id),r=btn.getBoundingClientRect(),t=tray.getBoundingClientRect(),f=document.createElement('span');
+   f.className='fly';f.textContent=p.art;f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);
+   requestAnimationFrame(()=>{f.style.left=(t.left+50)+'px';f.style.top=(t.top-10)+'px';f.style.transform='scale(.35) rotate(-18deg)';f.style.opacity='.4'});
+   setTimeout(()=>f.remove(),800)}}
+}
+$$('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add,b));
+$('#undo').onclick=()=>{const id=history.pop();if(!id)return;const q=(cart.get(id)||0)-1;q>0?cart.set(id,q):cart.delete(id);render()};
+$('#tray').onclick=()=>{$('#receipt').classList.add('open');$('#close').focus()};
+$('#close').onclick=()=>{$('#receipt').classList.remove('open');$('#tray').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#receipt').classList.remove('open')});
+render();
+/* subtitles from sourced Google reviews (short quotes) */
+const SUBS=[
+ ['« Une pépite, cette boulangerie pâtisserie de quartier ! »','Lilah Belem · avis Google'],
+ ['« Le chausson aux pommes est l’un des meilleurs de Nantes. »','Avis Google'],
+ ['« Des produits faits maisons, délicieux et originaux. »','Avis Google'],
+ ['« Époustouflés par le flan pâtissier… »','Avis Google'],
+ ['« La meilleure boulangerie que je connaisse. »','Avis Google']];
+let si=0;const showSub=()=>{$('#subtitle').innerHTML=SUBS[si][0]+`<small>${SUBS[si][1]}</small>`;si=(si+1)%SUBS.length};
+showSub();if(!reduced)setInterval(showSub,3800);
+/* timeline dots */
+const chapters=$$('.chapter'),tl=$('#timeline');
+chapters.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Aller au chapitre '+i);
+ b.onclick=()=>c.scrollIntoView({behavior:reduced?'auto':'smooth'});tl.appendChild(b)});
+/* scroll scrub */
+function scrub(){
+ const vh=innerHeight,y=scrollY;
+ chapters.forEach((c,i)=>{const p=Math.min(1,Math.max(0,(y-c.offsetTop+vh)/(vh*1.6)));
+  if(i===0){c.style.setProperty('--open',p);c.style.setProperty('--glow',.15+p*.85)}
+  if(i===1){c.style.setProperty('--ds',.75+p*.45);c.style.setProperty('--dr',(p*24-12)+'deg')}
+  if(i===2){const max=belt.scrollWidth-innerWidth*.9;c.style.setProperty('--belt',(-p*Math.max(0,max))+'px')}
+  if(i===4){c.style.setProperty('--cred',((1-p)*60)+'px')}
+  tl.children[i].setAttribute('aria-current',Math.abs(y-c.offsetTop)<vh*.6?'true':'false')});
+}
+addEventListener('scroll',()=>requestAnimationFrame(scrub),{passive:true});addEventListener('resize',scrub);scrub();
+</script></body></html>

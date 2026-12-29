@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice et ses pots — Atelier de poterie à Rennes · Maquette démo</title>
+<meta name="description" content="Maquette démo non officielle : configurez votre pièce en céramique (forme, émail, gravure) et préparez votre venue à l'atelier Alice et ses pots, 12 rue des Fossés à Rennes.">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Alice et ses pots","description":"Atelier/boutique de poterie à Rennes : cours hebdomadaires, stages d'initiation, créations en céramique.","address":{"@type":"PostalAddress","streetAddress":"12 rue des Fossés","postalCode":"35000","addressLocality":"Rennes","addressCountry":"FR"},"email":"alice.et.ses.pots@gmail.com","telephone":"+33615105416","sameAs":["https://www.instagram.com/alice.et.ses.pots/"]}
+</script>
+<style>
+:root{
+  --bone:#f3ead9; --bone2:#eadfc8; --ink:#221a14; --terra:#b5502a; --terra-d:#8f3c1e;
+  --red:#c33b2e; --glaze:#2e5f8a; --clay:#c98a5e; --clay-l:#e0aa7e; --paper:#fffaf0;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --grot:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--grot);overflow-x:hidden;
+  background-image:radial-gradient(circle at 18% 8%,rgba(181,80,42,.14),transparent 42%),radial-gradient(circle at 88% 92%,rgba(46,95,138,.12),transparent 45%)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--glaze);outline-offset:2px;border-radius:4px}
+
+/* ===== STUDIO LAYOUT : the game IS the homepage ===== */
+.studio{display:grid;grid-template-columns:308px minmax(0,1fr) 348px;gap:0;min-height:100svh}
+@media(max-width:1080px){.studio{grid-template-columns:248px minmax(0,1fr) 300px}}
+@media(max-width:860px){.studio{display:block;padding-bottom:118px}}
+
+/* --- left : step tablets --- */
+.rail{padding:22px 18px 90px;border-right:2px dashed rgba(34,26,20,.25);display:flex;flex-direction:column;gap:14px}
+.brand{line-height:.95}
+.brand .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra-d)}
+.brand h1{font-size:clamp(30px,3.4vw,44px);font-weight:900;letter-spacing:-.02em;text-transform:lowercase}
+.brand h1 em{font-style:normal;color:var(--red)}
+.brand p{margin-top:8px;font-size:14px;line-height:1.45;max-width:26ch}
+.brand .addr{font-family:var(--mono);font-size:11.5px;margin-top:10px;line-height:1.7}
+.step-tab{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 14px;border:2px solid var(--ink);
+  background:var(--clay-l);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;box-shadow:3px 4px 0 rgba(34,26,20,.85);
+  transition:transform .18s cubic-bezier(.34,1.8,.5,1),background .18s}
+.step-tab:hover{transform:translate(-1px,-2px) rotate(-.4deg)}
+.step-tab[aria-selected="true"]{background:var(--terra);color:var(--paper);transform:rotate(-1deg) scale(1.02)}
+.step-tab .num{font-family:var(--mono);font-weight:700;font-size:20px;width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+  border:2px solid currentColor;border-radius:50%}
+.step-tab b{font-size:17px;display:block}
+.step-tab small{font-family:var(--mono);font-size:11px;opacity:.85}
+.step-tab .done{margin-left:auto;font-size:18px;visibility:hidden}
+.step-tab.is-done .done{visibility:visible}
+.son{align-self:flex-start;margin-top:auto;background:none;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;
+  font-family:var(--mono);font-size:12px;font-weight:700}
+.son[aria-pressed="false"]{opacity:.55;text-decoration:line-through}
+@media(max-width:860px){
+  .rail{border-right:0;padding:16px 16px 4px}
+  .brand p{max-width:none}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .son{margin-top:4px}
+}
+
+/* --- center : wheel stage --- */
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:14px 16px 0;min-width:0}
+.stage-top{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.stage-top .live{color:var(--terra-d);font-weight:700}
+.wheel-wrap{position:relative;width:min(520px,92vw);margin-top:2px}
+.kiln-glow{position:absolute;inset:6% 4% 16%;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(255,140,40,.85),rgba(195,59,46,.45) 55%,transparent 72%)}
+.kiln-glow.pulse{animation:kiln 1.5s ease-out}
+@keyframes kiln{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.18)}}
+svg.vessel{width:100%;height:auto;display:block;overflow:visible}
+.wheel-disc{transform-origin:260px 402px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wobble{transform-origin:260px 380px}
+.wobble.boing{animation:boing .7s cubic-bezier(.34,1.8,.5,1)}
+@keyframes boing{0%{transform:scale(1,1)}30%{transform:scale(1.05,.93)}55%{transform:scale(.97,1.05)}75%{transform:scale(1.02,.98)}100%{transform:scale(1,1)}}
+.stamp{position:absolute;right:12%;top:34%;width:74px;height:74px;border:4px solid var(--red);border-radius:50%;
+  display:grid;place-items:center;font-size:36px;font-weight:900;color:var(--red);transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none;
+  background:rgba(243,234,217,.25)}
+.stamp.pressed{animation:press .45s cubic-bezier(.2,2.2,.4,1) forwards}
+@keyframes press{to{transform:rotate(-14deg) scale(1);opacity:.92}}
+.shard{position:absolute;width:12px;height:9px;pointer-events:none;z-index:5}
+.panel{width:min(560px,94vw);background:var(--paper);border:2px solid var(--ink);border-radius:18px;
+  box-shadow:5px 6px 0 rgba(34,26,20,.85);padding:16px 18px 18px;margin:6px 0 18px}
+html.js .panel{display:none}
+html.js .panel.active{display:block;animation:panelin .35s cubic-bezier(.34,1.6,.5,1)}
+@keyframes panelin{from{opacity:0;transform:translateY(14px) rotate(.6deg)}to{opacity:1;transform:none}}
+.panel h2{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.panel .hint{font-size:13.5px;line-height:1.45;margin:5px 0 13px;opacity:.85}
+.choices{display:flex;flex-wrap:wrap;gap:9px}
+.choice{border:2px solid var(--ink);background:var(--bone);border-radius:12px 15px 11px 16px/15px 11px 16px 12px;
+  padding:10px 15px;font-size:15px;font-weight:700;transition:transform .15s cubic-bezier(.34,1.8,.5,1),background .15s}
+.choice:hover{transform:translateY(-2px) rotate(-.5deg)}
+.choice[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+.choice small{display:block;font-family:var(--mono);font-weight:400;font-size:10.5px;margin-top:2px;opacity:.8}
+.glaze-dot{display:inline-block;width:16px;height:16px;border-radius:50% 50% 55% 45%;border:2px solid var(--ink);vertical-align:-3px;margin-right:7px}
+.gravure-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.gravure-row input{flex:1 1 200px;font:inherit;font-size:17px;font-weight:700;padding:11px 14px;border:2px dashed var(--terra);
+  border-radius:12px;background:var(--bone);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.next{margin-top:15px;background:var(--terra);color:var(--paper);border:2px solid var(--ink);border-radius:12px;
+  padding:12px 20px;font-size:15.5px;font-weight:900;box-shadow:3px 4px 0 rgba(34,26,20,.85);
+  transition:transform .15s cubic-bezier(.34,1.8,.5,1)}
+.next:hover{transform:translate(-1px,-2px)}
+.flag{font-family:var(--mono);font-size:11px;color:var(--terra-d);margin-top:10px;line-height:1.6}
+
+/* --- shelf objects --- */
+.shelf{width:min(560px,94vw);margin-top:auto;padding-bottom:64px}
+.shelf-board{height:12px;background:linear-gradient(#8a5a36,#6f4525);border:2px solid var(--ink);border-radius:4px;box-shadow:0 5px 0 rgba(34,26,20,.35)}
+.shelf-objs{display:flex;justify-content:space-around;align-items:flex-end;padding:0 8px}
+.obj{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 4px 0;
+  transition:transform .2s cubic-bezier(.34,1.8,.5,1)}
+.obj:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.obj span{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em}
+.obj .frame{width:64px;height:78px;border:6px solid #6f4525;background:linear-gradient(160deg,var(--clay-l),var(--terra));
+  border-radius:3px;position:relative;overflow:hidden}
+.obj .frame::after{content:"";position:absolute;left:50%;bottom:8px;width:30px;height:38px;transform:translateX(-50%);
+  background:var(--bone);border-radius:46% 46% 42% 42%/58% 58% 34% 34%}
+.obj .notebook{width:58px;height:76px;background:var(--glaze);border:2px solid var(--ink);border-radius:3px 8px 8px 3px;
+  position:relative;transform:rotate(3deg)}
+.obj .notebook::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:rgba(255,250,240,.7)}
+.obj .notebook::after{content:"avis";position:absolute;inset:14px 4px auto 13px;color:var(--paper);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px}
+.obj .mapcard{width:78px;height:56px;background:var(--paper);border:2px solid var(--ink);border-radius:5px;position:relative;transform:rotate(-3deg);
+  background-image:linear-gradient(rgba(46,95,138,.35) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(46,95,138,.35) 1.5px,transparent 1.5px);background-size:14px 14px}
+.obj .mapcard::after{content:"";position:absolute;left:56%;top:26%;width:14px;height:14px;background:var(--red);
+  border:2px solid var(--ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+@media(max-width:860px){.shelf{padding-bottom:26px}}
+
+/* --- right : kiln ticket --- */
+.ticket-col{padding:22px 18px 90px 6px}
+.ticket{position:sticky;top:20px;background:var(--paper);border:2px solid var(--ink);padding:20px 20px 16px;
+  font-family:var(--mono);box-shadow:6px 7px 0 rgba(34,26,20,.85);transform:rotate(.6deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:14px;
+  background:radial-gradient(circle at 8px 7px,var(--bone) 6px,transparent 6.5px);background-size:20px 14px}
+.ticket::before{top:-8px}.ticket::after{bottom:-8px}
+.ticket h2{font-family:var(--grot);font-size:19px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.ticket .sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra-d);margin:3px 0 13px}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1.5px dashed rgba(34,26,20,.4);font-size:13px}
+.trow dt{opacity:.65;text-transform:uppercase;font-size:11px;letter-spacing:.1em;padding-top:2px}
+.trow dd{font-weight:700;text-align:right}
+.barcode{height:42px;margin:14px 0 4px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 12px,var(--ink) 12px 13px,transparent 13px 18px)}
+.ticket .code{font-size:11px;text-align:center;letter-spacing:.35em}
+.confirm{width:100%;margin-top:15px;background:var(--red);color:var(--paper);border:2px solid var(--ink);border-radius:12px;
+  padding:14px;font-size:16px;font-weight:900;font-family:var(--grot);box-shadow:3px 4px 0 rgba(34,26,20,.85);
+  transition:transform .15s cubic-bezier(.34,1.8,.5,1)}
+.confirm:hover{transform:translate(-1px,-2px) rotate(-.4deg)}
+.msg{margin-top:13px;display:none}
+.msg.show{display:block;animation:panelin .35s}
+.msg label{font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+.msg textarea{width:100%;margin-top:6px;font-family:var(--mono);font-size:12.5px;line-height:1.55;padding:10px;
+  border:1.5px dashed var(--ink);border-radius:10px;background:var(--bone);color:var(--ink);resize:vertical}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.msg a,.msg button{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;
+  border:2px solid var(--ink);border-radius:999px;padding:8px 13px;background:var(--bone)}
+.msg a.wa{background:#cde8cd}
+@media(max-width:860px){.ticket-col{padding:4px 16px 30px}.ticket{position:static;transform:rotate(-.5deg)}}
+
+/* sticky stub (mobile) : perforated edge, NOT a pill */
+.stub{display:none}
+@media(max-width:860px){
+  .stub{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);
+    border-top:2.5px dashed var(--ink);padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    font-family:var(--mono);font-size:12.5px;align-items:center;gap:10px;box-shadow:0 -6px 18px rgba(34,26,20,.18)}
+  .stub b{font-family:var(--grot);font-size:14px}
+  .stub a{margin-left:auto;background:var(--red);color:var(--paper);text-decoration:none;font-weight:700;
+    border:2px solid var(--ink);border-radius:10px;padding:9px 14px;font-family:var(--grot)}
+}
+footer{padding:16px 20px 110px;font-family:var(--mono);font-size:11.5px;line-height:1.8;border-top:2px dashed rgba(34,26,20,.25)}
+@media(min-width:861px){footer{padding-bottom:26px}}
+
+/* --- overlays --- */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(34,26,20,.55);display:none;padding:18px;overflow:auto}
+.overlay.open{display:grid;place-items:center}
+.sheet{background:var(--paper);border:2.5px solid var(--ink);max-width:640px;width:100%;padding:30px 30px 26px;position:relative;
+  box-shadow:8px 10px 0 rgba(34,26,20,.7);line-height:1.55}
+.overlay[data-kind="frame"] .sheet{animation:framein .5s cubic-bezier(.34,1.5,.5,1)}
+.overlay[data-kind="notebook"] .sheet{animation:pagein .55s cubic-bezier(.3,1.3,.5,1);transform-origin:left center;
+  background-image:repeating-linear-gradient(var(--paper) 0 30px,rgba(46,95,138,.16) 30px 31.5px)}
+.overlay[data-kind="map"] .sheet{animation:mapin .45s cubic-bezier(.34,1.6,.5,1)}
+@keyframes framein{from{opacity:0;transform:scale(.55) rotate(-6deg)}to{opacity:1;transform:none}}
+@keyframes pagein{from{opacity:0;transform:perspective(900px) rotateY(-72deg)}to{opacity:1;transform:none}}
+@keyframes mapin{from{opacity:0;transform:translateY(46vh) rotate(2.5deg)}to{opacity:1;transform:none}}
+.sheet h2{font-size:clamp(24px,4.5vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin-bottom:12px}
+.sheet p{margin-bottom:11px;font-size:15.5px}
+.sheet .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;
+  background:var(--terra);color:var(--paper);font-size:18px;font-weight:900}
+.photo-ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.photo-ph figure{border:2px dashed var(--terra);border-radius:12px;min-height:118px;display:grid;place-items:center;
+  text-align:center;padding:14px;font-family:var(--mono);font-size:11.5px;line-height:1.6;background:var(--bone)}
+.review{border-left:5px solid var(--glaze);padding:4px 0 4px 15px;margin:16px 0;font-size:18px;font-weight:700;line-height:1.4}
+.review small{display:block;font-family:var(--mono);font-weight:400;font-size:11px;margin-top:6px;opacity:.75}
+.sheet .contact{font-family:var(--mono);font-size:14px;line-height:2}
+.sheet a{color:var(--terra-d);font-weight:700}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .wheel-disc{animation:none}
+}
+</style>
+</head>
+<body>
+<main class="studio">
+  <!-- LEFT : steps -->
+  <div class="rail">
+    <header class="brand">
+      <p class="kicker">Atelier de poterie · Rennes</p>
+      <h1>alice<br>et ses <em>pots</em></h1>
+      <p>La poterie à votre rythme. Tournez votre pièce ici, en direct : forme, émail, gravure, puis venez la faire pour de vrai.</p>
+      <p class="addr">12 rue des Fossés, 35000 Rennes<br>alice.et.ses.pots@gmail.com<br>06 15 10 54 16</p>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="Étapes de création de votre pièce">
+      <button class="step-tab" role="tab" id="tab-1" aria-selected="true" aria-controls="panel-1" data-step="1">
+        <span class="num">1</span><span><b>Forme</b><small>vase · tasse · bol · assiette</small></span><span class="done" aria-hidden="true">✓</span></button>
+      <button class="step-tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-step="2">
+        <span class="num">2</span><span><b>Émail</b><small>la couleur qui coule</small></span><span class="done" aria-hidden="true">✓</span></button>
+      <button class="step-tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-step="3">
+        <span class="num">3</span><span><b>Gravure</b><small>votre prénom dans la terre</small></span><span class="done" aria-hidden="true">✓</span></button>
+      <button class="step-tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-step="4">
+        <span class="num">4</span><span><b>Atelier ou pièce prête</b><small>venir créer, ou repartir avec</small></span><span class="done" aria-hidden="true">✓</span></button>
+    </nav>
+    <button class="son" id="sonToggle" aria-pressed="true">Son : activé</button>
+  </div>
+
+  <!-- CENTER : wheel -->
+  <section class="stage" aria-label="Tour de potier interactif">
+    <div class="stage-top"><span class="live">● Tour en marche</span><span id="stageLabel">Étape 1/4 — Forme</span></div>
+    <div class="wheel-wrap" id="wheelWrap">
+      <div class="kiln-glow" id="kilnGlow" aria-hidden="true"></div>
+      <svg class="vessel" viewBox="0 0 520 460" role="img" aria-label="Votre pièce en céramique, qui change selon vos choix">
+        <defs>
+          <clipPath id="vesselClip"><path id="clipPath" d=""/></clipPath>
+          <path id="gravureArc" d="M 150 268 Q 260 306 370 268" fill="none"/>
+          <linearGradient id="clayGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#a96b42"/><stop offset=".35" stop-color="#e0aa7e"/>
+            <stop offset=".65" stop-color="#c98a5e"/><stop offset="1" stop-color="#96603a"/>
+          </linearGradient>
+        </defs>
+        <g class="wobble" id="wobble">
+          <path id="handle" d="" fill="none" stroke="#96603a" stroke-width="17" stroke-linecap="round" opacity="0"/>
+          <path id="vesselPath" d="" fill="url(#clayGrad)" stroke="#221a14" stroke-width="3"/>
+          <g clip-path="url(#vesselClip)">
+            <g id="glazeGroup" transform="translate(0,-430)">
+              <rect id="glazeRect" x="60" y="0" width="400" height="400" fill="#2e5f8a" opacity=".94"/>
+              <circle class="drip" cx="180" cy="400" r="13" fill="#2e5f8a"/><circle class="drip" cx="255" cy="406" r="17" fill="#2e5f8a"/>
+              <circle class="drip" cx="330" cy="398" r="11" fill="#2e5f8a"/>
+            </g>
+            <ellipse cx="205" cy="215" rx="26" ry="105" fill="#fffaf0" opacity=".20"/>
+          </g>
+          <ellipse id="rim" cx="260" cy="60" rx="40" ry="10" fill="#8a5a36" stroke="#221a14" stroke-width="3"/>
+          <text font-family="ui-monospace,Menlo,monospace" font-size="25" font-weight="700" letter-spacing="5" fill="#221a14" opacity=".78">
+            <textPath id="gravureText" href="#gravureArc" startOffset="50%" text-anchor="middle"></textPath>
+          </text>
+        </g>
+        <g class="wheel-disc" aria-hidden="true">
+          <ellipse cx="260" cy="402" rx="168" ry="30" fill="#574434" stroke="#221a14" stroke-width="3"/>
+          <ellipse cx="260" cy="402" rx="118" ry="20" fill="none" stroke="#f3ead9" stroke-width="3" stroke-dasharray="14 18" opacity=".75"/>
+          <ellipse cx="260" cy="402" rx="62" ry="10" fill="none" stroke="#f3ead9" stroke-width="3" stroke-dasharray="8 12" opacity=".6"/>
+        </g>
+        <path d="M228 428 h64 l14 26 h-92 z" fill="#3c2d20" stroke="#221a14" stroke-width="3"/>
+      </svg>
+      <div class="stamp" id="stamp" aria-hidden="true">✓</div>
+    </div>
+
+    <section class="panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+      <h2>1 · Quelle forme tourne sous vos mains ?</h2>
+      <p class="hint">Touchez une forme : la terre se remodèle sur le tour, comme à l'atelier.</p>
+      <div class="choices" role="group" aria-label="Choisir la forme">
+        <button class="choice" data-forme="vase" aria-pressed="true">Vase<small>pour les fleurs du marché</small></button>
+        <button class="choice" data-forme="tasse" aria-pressed="false">Tasse<small>le café du matin</small></button>
+        <button class="choice" data-forme="bol" aria-pressed="false">Bol<small>petit-déj, soupe, tout</small></button>
+        <button class="choice" data-forme="assiette" aria-pressed="false">Assiette<small>plate et fière</small></button>
+      </div>
+      <button class="next" data-goto="2">Couler l'émail →</button>
+    </section>
+
+    <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+      <h2>2 · On verse l'émail</h2>
+      <p class="hint">La couleur descend sur la pièce et goutte un peu. C'est fait exprès, c'est la terre qui décide.</p>
+      <div class="choices" role="group" aria-label="Choisir la couleur d'émail">
+        <button class="choice" data-email="Bleu de four" data-color="#2e5f8a" aria-pressed="true"><span class="glaze-dot" style="background:#2e5f8a"></span>Bleu de four</button>
+        <button class="choice" data-email="Terracotta" data-color="#b5502a" aria-pressed="false"><span class="glaze-dot" style="background:#b5502a"></span>Terracotta</button>
+        <button class="choice" data-email="Rouge affiche" data-color="#c33b2e" aria-pressed="false"><span class="glaze-dot" style="background:#c33b2e"></span>Rouge affiche</button>
+        <button class="choice" data-email="Vert sauge" data-color="#7d9070" aria-pressed="false"><span class="glaze-dot" style="background:#7d9070"></span>Vert sauge</button>
+        <button class="choice" data-email="Crème os" data-color="#eadfc8" aria-pressed="false"><span class="glaze-dot" style="background:#eadfc8"></span>Crème os</button>
+        <button class="choice" data-email="Terre nue" data-color="none" aria-pressed="false"><span class="glaze-dot" style="background:#c98a5e"></span>Terre nue</button>
+      </div>
+      <button class="next" data-goto="3">Graver mon prénom →</button>
+    </section>
+
+    <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+      <h2>3 · Gravez-la, elle est à vous</h2>
+      <p class="hint">Un prénom, un mot doux, une date. Il s'inscrit en courbe dans la terre fraîche.</p>
+      <div class="gravure-row">
+        <label class="sr" for="gravureInput" style="position:absolute;left:-9999px">Texte à graver sur la pièce</label>
+        <input id="gravureInput" maxlength="14" placeholder="VOTRE PRÉNOM" autocomplete="off">
+        <button class="choice" id="gravureClear" type="button">Sans gravure</button>
+      </div>
+      <button class="next" data-goto="4">Et maintenant, on fait comment ? →</button>
+    </section>
+
+    <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+      <h2>4 · Vous venez la faire, ou elle vous attend ?</h2>
+      <p class="hint">À l'atelier : cours hebdomadaires au trimestre (tournage, modelage, émaillage) et stages d'initiation de 2h30 pour une première pièce. Ou repartez avec une création d'Alice, en vente à la boutique de l'atelier.</p>
+      <div class="choices" role="group" aria-label="Choisir atelier ou pièce prête">
+        <button class="choice" data-mode="Stage d'initiation 2h30" aria-pressed="true">Stage d'initiation<small>2h30 · première pièce au tour</small></button>
+        <button class="choice" data-mode="Cours hebdomadaire (trimestre)" aria-pressed="false">Cours hebdomadaire<small>au trimestre · débutants et confirmés</small></button>
+        <button class="choice" data-mode="Pièce prête à l'atelier" aria-pressed="false">Pièce prête<small>création d'Alice, retrait rue des Fossés</small></button>
+      </div>
+      <p class="hint" style="margin-top:14px">Un moment qui vous arrangerait ?</p>
+      <div class="choices" role="group" aria-label="Choisir un créneau souhaité">
+        <button class="choice" data-slot="Lundi après-midi" aria-pressed="false">Lun. après-midi</button>
+        <button class="choice" data-slot="Lundi soir" aria-pressed="false">Lun. soir</button>
+        <button class="choice" data-slot="Mardi après-midi" aria-pressed="false">Mar. après-midi</button>
+        <button class="choice" data-slot="Mardi soir" aria-pressed="false">Mar. soir</button>
+        <button class="choice" data-slot="Mercredi après-midi" aria-pressed="false">Mer. après-midi</button>
+        <button class="choice" data-slot="Mercredi soir" aria-pressed="false">Mer. soir</button>
+        <button class="choice" data-slot="À voir ensemble" aria-pressed="true">À voir ensemble</button>
+      </div>
+      <p class="flag">Créneaux indicatifs (cours lun./mar./mer. après-midi et soir) — horaires exacts et tarifs à confirmer auprès de l'atelier.</p>
+    </section>
+
+    <!-- shelf -->
+    <div class="shelf" aria-label="Étagère de l'atelier">
+      <div class="shelf-objs">
+        <button class="obj" data-open="frame" aria-haspopup="dialog"><span class="frame" aria-hidden="true"></span><span>L'atelier</span></button>
+        <button class="obj" data-open="notebook" aria-haspopup="dialog"><span class="notebook" aria-hidden="true"></span><span>Le cahier d'avis</span></button>
+        <button class="obj" data-open="map" aria-haspopup="dialog"><span class="mapcard" aria-hidden="true"></span><span>Nous trouver</span></button>
+      </div>
+      <div class="shelf-board" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT : kiln ticket -->
+  <div class="ticket-col">
+    <aside class="ticket" id="ticket" aria-label="Ticket de four : résumé de votre pièce">
+      <h2>Ticket de four</h2>
+      <p class="sub">Alice et ses pots · Rennes</p>
+      <dl>
+        <div class="trow"><dt>Forme</dt><dd id="tForme">Vase</dd></div>
+        <div class="trow"><dt>Émail</dt><dd id="tEmail">Bleu de four</dd></div>
+        <div class="trow"><dt>Gravure</dt><dd id="tGravure">—</dd></div>
+        <div class="trow"><dt>Formule</dt><dd id="tMode">Stage d'initiation 2h30</dd></div>
+        <div class="trow"><dt>Créneau souhaité</dt><dd id="tSlot">À voir ensemble</dd></div>
+        <div class="trow"><dt>Tarif</dt><dd>À confirmer<br><small style="font-weight:400">estimation démo, aucun prix inventé</small></dd></div>
+      </dl>
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="code" id="tCode">FOUR-0000</p>
+      <button class="confirm" id="confirmBtn">Mettre au four ✓</button>
+      <div class="msg" id="msgBox">
+        <label for="msgText">Votre message est prêt — rien n'est envoyé sans vous :</label>
+        <textarea id="msgText" rows="6" readonly></textarea>
+        <div class="acts">
+          <button id="copyBtn" type="button">Copier le message</button>
+          <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">WhatsApp (à confirmer)</a>
+          <a id="mailLink" href="#">Par e-mail</a>
+          <a href="tel:+33615105416">Appeler</a>
+        </div>
+        <p class="flag">Le numéro 06 15 10 54 16 est le mobile public de l'atelier ; sa présence sur WhatsApp reste à confirmer. E-mail et appel sont les voies sûres.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="stub" aria-label="Résumé rapide">
+  <span>🧾 <b id="stubText">Vase · Bleu de four</b></span>
+  <a href="#ticket">Mon ticket</a>
+</div>
+
+<footer>
+  Maquette démo — site non officiel, entièrement personnalisable selon vos envies.<br>
+  Alice et ses pots · 12 rue des Fossés, 35000 Rennes · alice.et.ses.pots@gmail.com · 06 15 10 54 16 · Instagram @alice.et.ses.pots<br>
+  Tarifs, horaires exacts et photos : à confirmer / à intégrer avec l'atelier. Aucun avis ni prix inventé sur cette maquette.
+</footer>
+
+<!-- OVERLAYS -->
+<div class="overlay" data-kind="frame" role="dialog" aria-modal="true" aria-labelledby="ovFrameT" hidden>
+  <div class="sheet">
+    <button class="close" data-close aria-label="Fermer">×</button>
+    <h2 id="ovFrameT">Un nouvel atelier rue des Fossés</h2>
+    <p>« On ne vient pas que pour la poterie, mais aussi pour l'ambiance. » Alice Sehpossian a ouvert <strong>Alice et ses pots</strong> au 12 rue des Fossés, en plein centre de Rennes, le 2 novembre. À l'entrée, la chaleur du four ; dedans, des cours hebdomadaires, des stages d'initiation pour débutants, et ses créations en vente.</p>
+    <p>Sa promesse tient sur son affiche : <strong>la poterie à votre rythme</strong> — tournage, modelage, émaillage, du premier bol au trimestre complet, débutants et confirmés.</p>
+    <div class="photo-ph">
+      <figure>PHOTO DE L'ATELIER À INTÉGRER<br>(démo — vos vraies photos ici, aucune photo de stock)</figure>
+      <figure>PHOTO DES CRÉATIONS À INTÉGRER<br>(démo — depuis @alice.et.ses.pots)</figure>
+    </div>
+    <p>En attendant, l'atelier vit sur Instagram : <a href="https://www.instagram.com/alice.et.ses.pots/" target="_blank" rel="noopener">@alice.et.ses.pots</a>.</p>
+  </div>
+</div>
+
+<div class="overlay" data-kind="notebook" role="dialog" aria-modal="true" aria-labelledby="ovNoteT" hidden>
+  <div class="sheet">
+    <button class="close" data-close aria-label="Fermer">×</button>
+    <h2 id="ovNoteT">Le cahier d'avis</h2>
+    <p>Pas de note Google inventée ici : voici de vrais mots laissés sous les ateliers d'Alice sur Instagram, où 730 personnes suivent l'atelier.</p>
+    <blockquote class="review">« Super atelier avec une prof au top du tooop »<small>Commentaire Instagram, atelier de groupe animé par Alice</small></blockquote>
+    <blockquote class="review">« J'ai adoré cet atelier et toutes nos créations sont trop mimi »<small>Commentaire Instagram, même atelier</small></blockquote>
+    <p>La presse locale l'a aussi remarqué dès l'ouverture : actu.fr titrait sur l'ambiance autant que sur la poterie. Le prochain avis dans ce cahier pourrait être le vôtre — après votre première pièce.</p>
+  </div>
+</div>
+
+<div class="overlay" data-kind="map" role="dialog" aria-modal="true" aria-labelledby="ovMapT" hidden>
+  <div class="sheet">
+    <button class="close" data-close aria-label="Fermer">×</button>
+    <h2 id="ovMapT">Nous trouver</h2>
+    <p class="contact">
+      Alice et ses pots<br>
+      12 rue des Fossés, 35000 Rennes<br>
+      <a href="mailto:alice.et.ses.pots@gmail.com">alice.et.ses.pots@gmail.com</a><br>
+      <a href="tel:+33615105416">06 15 10 54 16</a><br>
+      Instagram : <a href="https://www.instagram.com/alice.et.ses.pots/" target="_blank" rel="noopener">@alice.et.ses.pots</a>
+    </p>
+    <p>Cours hebdomadaires au trimestre les lundi, mardi et mercredi (après-midi et soir), stages d'initiation de 2h30, créations en vente à l'atelier. Horaires d'ouverture exacts : à confirmer — un petit message ou un appel, et Alice vous dit tout.</p>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=12+rue+des+Foss%C3%A9s+35000+Rennes" target="_blank" rel="noopener">Ouvrir l'itinéraire (Google Maps) →</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var state = {forme:"vase", formeLabel:"Vase", email:"Bleu de four", color:"#2e5f8a",
+             gravure:"", mode:"Stage d'initiation 2h30", slot:"À voir ensemble", son:true, step:1};
+
+/* vessel profiles: [halfWidth, y] top -> bottom, same length for true morph */
+var PROFILES = {
+  vase:    [[40,58],[31,96],[35,140],[76,205],[92,272],[70,338],[54,372]],
+  tasse:   [[74,96],[76,150],[76,210],[74,268],[67,328],[59,356],[54,372]],
+  bol:     [[120,158],[118,198],[106,248],[87,298],[62,340],[45,362],[42,372]],
+  assiette:[[152,306],[150,318],[132,336],[102,352],[72,362],[52,369],[46,372]]
+};
+var CX = 260, current = PROFILES.vase.map(function(p){return p.slice();}), animId = null;
+
+function smoothSide(pts, sign){
+  /* Catmull-Rom -> cubic bezier for a hand-thrown silhouette */
+  var P = pts.map(function(p){ return [CX + sign*p[0], p[1]]; });
+  var d = "";
+  for(var i=0;i<P.length-1;i++){
+    var p0=P[Math.max(0,i-1)], p1=P[i], p2=P[i+1], p3=P[Math.min(P.length-1,i+2)];
+    var c1x=p1[0]+(p2[0]-p0[0])/6, c1y=p1[1]+(p2[1]-p0[1])/6;
+    var c2x=p2[0]-(p3[0]-p1[0])/6, c2y=p2[1]-(p3[1]-p1[1])/6;
+    d += " C "+c1x.toFixed(1)+" "+c1y.toFixed(1)+", "+c2x.toFixed(1)+" "+c2y.toFixed(1)+", "+p2[0].toFixed(1)+" "+p2[1].toFixed(1);
+  }
+  return d;
+}
+function pathFrom(pts){
+  var rev = pts.slice().reverse();
+  return "M " + (CX-pts[0][0]) + " " + pts[0][1]
+    + smoothSide(pts,-1)
+    + " L " + (CX+pts[pts.length-1][0]) + " " + pts[pts.length-1][1]
+    + smoothSide(rev,1)
+    + " Z";
+}
+var vesselPath = document.getElementById("vesselPath"),
+    clipPath = document.getElementById("clipPath"),
+    rim = document.getElementById("rim"),
+    handle = document.getElementById("handle"),
+    wobble = document.getElementById("wobble");
+
+function render(pts){
+  var d = pathFrom(pts);
+  vesselPath.setAttribute("d", d); clipPath.setAttribute("d", d);
+  rim.setAttribute("cy", pts[0][1]); rim.setAttribute("rx", pts[0][0]);
+  rim.setAttribute("ry", Math.max(6, pts[0][0]*0.16));
+}
+function morphTo(name){
+  var target = PROFILES[name], from = current.map(function(p){return p.slice();});
+  handle.setAttribute("opacity", name==="tasse" ? "1" : "0");
+  if(name==="tasse") handle.setAttribute("d","M "+(CX+72)+" 150 C "+(CX+150)+" 165, "+(CX+150)+" 268, "+(CX+70)+" 292");
+  if(reduced){ current = target.map(function(p){return p.slice();}); render(current); return; }
+  var t0 = null, dur = 750;
+  if(animId) cancelAnimationFrame(animId);
+  function frame(t){
+    if(!t0) t0 = t;
+    var k = Math.min(1,(t-t0)/dur);
+    var e = 1 + 2.2*Math.pow(k-1,3) + 1.2*Math.pow(k-1,2); /* elastic-ish overshoot */
+    if(k>=1) e = 1;
+    current = from.map(function(p,i){ return [p[0]+(target[i][0]-p[0])*e, p[1]+(target[i][1]-p[1])*e]; });
+    render(current);
+    if(k<1) animId = requestAnimationFrame(frame);
+  }
+  animId = requestAnimationFrame(frame);
+  wobble.classList.remove("boing"); void wobble.getBBox; wobble.classList.add("boing");
+}
+render(current);
+
+/* glaze pour */
+var glazeGroup = document.getElementById("glazeGroup"),
+    glazeRect = document.getElementById("glazeRect"),
+    drips = document.querySelectorAll(".drip");
+function pour(color){
+  if(color === "none"){ glazeGroup.setAttribute("transform","translate(0,-430)"); return; }
+  glazeRect.setAttribute("fill", color);
+  drips.forEach(function(d){ d.setAttribute("fill", color); });
+  if(reduced){ glazeGroup.setAttribute("transform","translate(0,0)"); return; }
+  glazeGroup.setAttribute("transform","translate(0,-430)");
+  var t0=null, dur=1100;
+  function frame(t){
+    if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur);
+    var e = 1-Math.pow(1-k,3);
+    glazeGroup.setAttribute("transform","translate(0,"+(-430+430*e)+")");
+    if(k<1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+pour(state.color);
+
+/* ticket + stub */
+function $(id){return document.getElementById(id);}
+function sync(){
+  $("tForme").textContent = state.formeLabel;
+  $("tEmail").textContent = state.email;
+  $("tGravure").textContent = state.gravure ? "« "+state.gravure+" »" : "—";
+  $("tMode").textContent = state.mode;
+  $("tSlot").textContent = state.slot;
+  $("stubText").textContent = state.formeLabel+" · "+state.email+(state.gravure?" · « "+state.gravure+" »":"");
+  var seed = (state.formeLabel+state.email+state.gravure+state.mode+state.slot).split("").reduce(function(a,c){return a+c.charCodeAt(0);},0);
+  $("tCode").textContent = "FOUR-"+String(1000+(seed*37)%9000);
+  $("gravureText").textContent = state.gravure;
+}
+sync();
+
+function pressGroup(attr, fn){
+  document.querySelectorAll("[data-"+attr+"]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-"+attr+"]").forEach(function(b){b.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true"); fn(btn);
+    });
+  });
+}
+pressGroup("forme", function(btn){
+  state.forme = btn.dataset.forme;
+  state.formeLabel = btn.textContent.trim().split("\n")[0].trim();
+  state.formeLabel = {vase:"Vase",tasse:"Tasse",bol:"Bol",assiette:"Assiette"}[state.forme];
+  morphTo(state.forme); markDone(1); sync();
+});
+pressGroup("email", function(btn){
+  state.email = btn.dataset.email; state.color = btn.dataset.color;
+  pour(state.color); markDone(2); sync();
+});
+pressGroup("mode", function(btn){ state.mode = btn.dataset.mode; markDone(4); sync(); });
+pressGroup("slot", function(btn){ state.slot = btn.dataset.slot; sync(); });
+
+var gravInput = $("gravureInput");
+gravInput.addEventListener("input", function(){
+  state.gravure = gravInput.value.trim().toUpperCase().slice(0,14);
+  if(state.gravure) markDone(3); sync();
+});
+$("gravureClear").addEventListener("click", function(){
+  gravInput.value=""; state.gravure=""; markDone(3); sync(); gravInput.focus();
+});
+
+/* steps */
+var labels = {1:"Étape 1/4 — Forme",2:"Étape 2/4 — Émail",3:"Étape 3/4 — Gravure",4:"Étape 4/4 — Atelier ou pièce prête"};
+function goStep(n){
+  state.step = n;
+  document.querySelectorAll(".step-tab").forEach(function(t){
+    t.setAttribute("aria-selected", t.dataset.step==String(n) ? "true":"false");
+  });
+  document.querySelectorAll(".panel").forEach(function(p){ p.classList.remove("active"); });
+  var panel = $("panel-"+n); if(panel) panel.classList.add("active");
+  $("stageLabel").textContent = labels[n];
+}
+function markDone(n){
+  var t = document.querySelector('.step-tab[data-step="'+n+'"]');
+  if(t) t.classList.add("is-done");
+}
+document.querySelectorAll(".step-tab").forEach(function(t){
+  t.addEventListener("click", function(){ goStep(parseInt(t.dataset.step,10)); });
+});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click", function(){ goStep(parseInt(b.dataset.goto,10)); });
+});
+
+/* sound: confirm pop + gentle two-note chime only */
+var audioCtx = null;
+function chime(){
+  if(!state.son) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var t = audioCtx.currentTime;
+    var pop = audioCtx.createOscillator(), pg = audioCtx.createGain();
+    pop.type="sine"; pop.frequency.setValueAtTime(420,t); pop.frequency.exponentialRampToValueAtTime(180,t+0.09);
+    pg.gain.setValueAtTime(0.18,t); pg.gain.exponentialRampToValueAtTime(0.001,t+0.12);
+    pop.connect(pg).connect(audioCtx.destination); pop.start(t); pop.stop(t+0.13);
+    [659.25, 987.77].forEach(function(f,i){
+      var o=audioCtx.createOscillator(), g=audioCtx.createGain(), s=t+0.10+i*0.14;
+      o.type="sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,s); g.gain.exponentialRampToValueAtTime(0.14,s+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,s+0.55);
+      o.connect(g).connect(audioCtx.destination); o.start(s); o.stop(s+0.6);
+    });
+  }catch(e){}
+}
+$("sonToggle").addEventListener("click", function(){
+  state.son = !state.son;
+  this.setAttribute("aria-pressed", String(state.son));
+  this.textContent = state.son ? "Son : activé" : "Son : coupé";
+});
+
+/* confirm: stamp + kiln glow + clay shards + prepared message */
+function shards(){
+  if(reduced) return;
+  var wrap = $("wheelWrap"), colors=["#b5502a","#c98a5e","#2e5f8a","#c33b2e","#e0aa7e"];
+  for(var i=0;i<16;i++){
+    var s=document.createElement("div"); s.className="shard";
+    s.style.background=colors[i%colors.length];
+    s.style.left="50%"; s.style.top="42%";
+    s.style.borderRadius="2px 5px 2px 4px";
+    wrap.appendChild(s);
+    var ang=(i/16)*Math.PI*2 + Math.random()*0.4, dist=90+Math.random()*130;
+    s.animate([
+      {transform:"translate(0,0) rotate(0deg)",opacity:1},
+      {transform:"translate("+(Math.cos(ang)*dist)+"px,"+(Math.sin(ang)*dist+70)+"px) rotate("+(Math.random()*540-270)+"deg)",opacity:0}
+    ],{duration:850+Math.random()*350,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=(function(el){return function(){el.remove();};})(s);
+  }
+}
+$("confirmBtn").addEventListener("click", function(){
+  chime(); shards();
+  var stamp=$("stamp"); stamp.classList.remove("pressed"); void stamp.offsetWidth; stamp.classList.add("pressed");
+  var glow=$("kilnGlow"); glow.classList.remove("pulse"); void glow.offsetWidth; glow.classList.add("pulse");
+  markDone(state.step);
+  var msg = "Bonjour Alice ! Je viens de configurer ma pièce sur la maquette : "+
+    state.formeLabel.toLowerCase()+", émail "+state.email.toLowerCase()+
+    (state.gravure ? ", gravure « "+state.gravure+" »" : ", sans gravure")+
+    ". Je serais intéressé(e) par : "+state.mode.toLowerCase()+
+    " (créneau souhaité : "+state.slot.toLowerCase()+"). "+
+    "Pouvez-vous me confirmer les disponibilités et le tarif ? Merci !";
+  $("msgText").value = msg;
+  $("waLink").href = "https://wa.me/33615105416?text="+encodeURIComponent(msg);
+  $("mailLink").href = "mailto:alice.et.ses.pots@gmail.com?subject="+
+    encodeURIComponent("Ma pièce chez Alice et ses pots")+"&body="+encodeURIComponent(msg);
+  $("msgBox").classList.add("show");
+  $("msgBox").scrollIntoView({behavior: reduced?"auto":"smooth", block:"nearest"});
+});
+$("copyBtn").addEventListener("click", function(){
+  var ta=$("msgText"); ta.select();
+  var btn=this;
+  function ok(){ btn.textContent="Copié ✓"; setTimeout(function(){btn.textContent="Copier le message";},1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(ok, function(){document.execCommand("copy");ok();}); }
+  else { document.execCommand("copy"); ok(); }
+});
+
+/* overlays */
+var lastFocus=null;
+document.querySelectorAll("[data-open]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    lastFocus=btn;
+    var ov=document.querySelector('.overlay[data-kind="'+btn.dataset.open+'"]');
+    ov.hidden=false; ov.classList.add("open");
+    var c=ov.querySelector("[data-close]"); if(c) c.focus();
+  });
+});
+document.querySelectorAll(".overlay").forEach(function(ov){
+  function close(){ ov.classList.remove("open"); ov.hidden=true; if(lastFocus) lastFocus.focus(); }
+  ov.querySelector("[data-close]").addEventListener("click", close);
+  ov.addEventListener("click", function(e){ if(e.target===ov) close(); });
+  ov.addEventListener("keydown", function(e){ if(e.key==="Escape") close(); });
+});
+})();
+</script>
+</body>
+</html>
