@@ -783,6 +783,20 @@
       { src: WORK_IMAGES.maDouce, href: 'https://mehdi-design-studio.netlify.app/', name: 'Ma Douce' },
       { src: WORK_IMAGES.thumbnails, href: 'https://mehdi-thumbnails.netlify.app/', name: 'Thumbnails' },
     ];
+    const GLASS_IMAGES = [
+      { src: 'work/glass-1.svg', name: '3D Glass 1' },
+      { src: 'work/glass-2.svg', name: '3D Glass 2' },
+      { src: 'work/glass-3.svg', name: '3D Glass 3' },
+      { src: 'work/glass-4.svg', name: '3D Glass 4' },
+      { src: 'work/glass-5.svg', name: '3D Glass 5' },
+      { src: 'work/glass-6.svg', name: '3D Glass 6' },
+      { src: 'work/glass-7.svg', name: '3D Glass 7' },
+      { src: 'work/glass-8.svg', name: '3D Glass 8' },
+      { src: 'work/glass-9.svg', name: '3D Glass 9' },
+      { src: 'work/glass-10.svg', name: '3D Glass 10' },
+    ];
+    const ALL_MARQUEE = GLASS_IMAGES;
+
 
     const SERVICES = [
       { number: '01', name: '3D Modeling', description: 'Creation of detailed objects, characters, or environments tailored to specific client needs, ideal for games, products, and visualizations.' },
@@ -810,19 +824,17 @@
     const ABOUT_TEXT = "I build premium websites, scroll-stopping designs, YouTube thumbnails and videos that get the click. From 3D product sites to social media visuals, i help brands stand out, look unforgettable and turn visitors into customers. Let\u2019s build something incredible together!";
 
     // ===== RENDER MARQUEE =====
-    const row1Images = MARQUEE_IMAGES.slice(0, Math.ceil(MARQUEE_IMAGES.length / 2));
-    const row2Images = MARQUEE_IMAGES.slice(Math.ceil(MARQUEE_IMAGES.length / 2));
+    const row1Images = ALL_MARQUEE.slice(0, Math.ceil(ALL_MARQUEE.length / 2));
+    const row2Images = ALL_MARQUEE.slice(Math.ceil(ALL_MARQUEE.length / 2));
     const row1El = document.getElementById('marqueeRow1');
     const row2El = document.getElementById('marqueeRow2');
 
     function createMarqueeTiles(images, container) {
       const tripled = [...images, ...images, ...images];
       tripled.forEach((item, idx) => {
-        const a = document.createElement('a');
+        const a = document.createElement(item.href ? 'a' : 'div');
         a.className = 'marquee-tile';
-        a.href = item.href;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
+        if (item.href) { a.href = item.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
         a.setAttribute('aria-label', item.name);
         a.innerHTML = `<img src="${item.src}" alt="${item.name}" loading="${idx < 3 ? 'eager' : 'lazy'}" decoding="async" />`;
         container.appendChild(a);
