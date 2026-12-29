@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script id="stayTopOnReload">(function(){try{if('scrollRestoration' in history)history.scrollRestoration='manual';var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];window.__isReload=!!(nav&&nav.type==='reload');if(window.__isReload){if(location.hash)history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0);document.addEventListener('DOMContentLoaded',function(){window.scrollTo(0,0)});addEventListener('load',function(){window.scrollTo(0,0)});addEventListener('pageshow',function(){window.scrollTo(0,0)});}}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mehdi — 3D Creator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1025,7 +1026,7 @@
 if('requestIdleCallback' in window)requestIdleCallback(preloadGallery,{timeout:400});else setTimeout(preloadGallery,200);
 document.addEventListener('touchstart',preloadGallery,{once:true,passive:true});document.addEventListener('mouseover',preloadGallery,{once:true});})();
 </script>
-<script id="backToProjects">(function(){function go(){if(location.hash==='#projects'){var e=document.getElementById('projects');if(e){window.scrollTo(0,e.offsetTop)}} } if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60)});else setTimeout(go,60); addEventListener('hashchange',go);})();</script><script id="contactScroll">
+<script id="backToProjects">(function(){function go(){if(window.__isReload)return;if(location.hash==='#projects'){var e=document.getElementById('projects');if(e){window.scrollTo(0,e.offsetTop)}} } if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60)});else setTimeout(go,60); addEventListener('hashchange',go);})();</script><script id="contactScroll">
 (function(){
   var section=document.getElementById('contact');
   function hideNetlifyBadge(){document.querySelectorAll('body > div, body > a, body > iframe, body > aside').forEach(function(el){var t=(el.textContent||'').replace(/\s+/g,' ').trim();var pos=getComputedStyle(el).position;if(/powered by netlify/i.test(t)&&(pos==='fixed'||pos==='sticky'||el.tagName==='IFRAME'))el.style.setProperty('display','none','important');});}
