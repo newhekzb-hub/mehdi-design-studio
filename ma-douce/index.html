@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="img/m0.svg">
+<title>Ma Douce — Pâtisserie &amp; salon de thé, 152 boulevard Chave, Marseille 13005</title>
+<meta name="description" content="Ma Douce, pâtisserie et salon de thé d'Aurélie et Antoine au 152 boulevard Chave, Marseille 13005 (Camas). Tout est fait maison sur place : pâtisseries du matin, accord mets &amp; thé Maison Luciole, cafés, patio caché, salé le midi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ma Douce — Pâtisserie &amp; salon de thé, Marseille 13005">
+<meta property="og:description" content="Essuyez la vitrine… c'est frais du matin. Pâtisseries faites maison, thés Maison Luciole et patio caché au 152 boulevard Chave, Marseille.">
+<meta property="og:image" content="img/m1.svg">
+<meta property="og:locale" content="fr_FR">
+<link rel="preload" as="image" href="img/m2.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;0,9..144,800;1,9..144,560;1,9..144,700&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Ma Douce","slogan":"Pâtisserie & salon de thé","description":"Pâtisserie faite maison sur place et salon de thé avec accord mets & thé Maison Luciole, patio caché et salé le midi, au 152 boulevard Chave à Marseille.","image":"img/m3.svg","logo":"img/m4.svg","telephone":"+33767189848","address":{"@type":"PostalAddress","streetAddress":"152 boulevard Chave","postalCode":"13005","addressLocality":"Marseille","addressCountry":"FR"},"servesCuisine":["Pâtisserie","Salon de thé","Café"],"sameAs":["https://www.instagram.com/madouce.patisserie/"]}
+</script>
+<style>
+:root{
+  --cream:#fff8ec;--paper:#fffdf6;--mint:#bfe3ce;--mint-soft:#e2f2e6;--sage:#3f7d5c;
+  --deep:#14402e;--deep2:#0d2f21;--orange:#ef7d2e;--orange-d:#c85a10;--apricot:#ffb26b;
+  --choco:#3a2415;--muted:#6f5138;--line:rgba(58,36,21,.16);
+  --serif:"Fraunces",Georgia,serif;--sans:"Outfit",system-ui,sans-serif;--script:"Caveat",cursive;
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --safe-b:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);color:var(--choco);background:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:44px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:8px}
+::selection{background:var(--orange);color:#fff}
+.skip{position:absolute;left:12px;top:-70px;z-index:200;background:var(--deep);color:#fff;font-weight:700;
+  padding:12px 18px;border-radius:999px;transition:top .3s var(--ease)}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- store awning header ---------- */
+header{position:sticky;top:0;z-index:80;background:var(--cream)}
+.awning{height:34px;background:repeating-linear-gradient(90deg,var(--mint) 0 46px,#fffdf6 46px 92px);
+  position:relative;box-shadow:inset 0 -8px 14px rgba(20,64,46,.18)}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:14px;
+  background:radial-gradient(circle at 23px -3px,transparent 15px,var(--mint) 16px) 0 0/92px 14px repeat-x,
+             radial-gradient(circle at 69px -3px,transparent 15px,#fffdf6 16px) 0 0/92px 14px repeat-x;
+  filter:drop-shadow(0 3px 3px rgba(58,36,21,.18))}
+.head-bar{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto;padding:20px 18px 10px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-width:0}
+.brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 6px 16px rgba(239,125,46,.4)}
+.brand .bn{font-family:var(--script);font-size:2rem;font-weight:700;color:var(--deep);line-height:.9;white-space:nowrap}
+.brand .bs{display:block;font-family:var(--sans);font-size:.6rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--orange-d);margin-top:3px;white-space:nowrap}
+nav.main{display:flex;gap:2px}
+nav.main a{padding:11px 14px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+nav.main a:hover{background:var(--mint-soft);color:var(--deep)}
+.head-tel{display:inline-flex;align-items:center;gap:8px;background:var(--deep);color:#fff;font-weight:700;
+  padding:11px 18px;border-radius:999px;text-decoration:none;white-space:nowrap;min-height:46px;transition:transform .25s var(--spring)}
+.head-tel:active{transform:scale(.94)}
+
+/* ---------- vitrine ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.vitrine-sec{padding:26px 0 8px}
+.vit-head{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:end;margin-bottom:20px}
+.k-script{font-family:var(--script);font-size:clamp(1.7rem,3.4vw,2.3rem);color:var(--orange-d);transform:rotate(-1.6deg);display:inline-block;line-height:1}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.7rem,7.2vw,5.4rem);line-height:.98;color:var(--deep);letter-spacing:-.01em;margin-top:6px}
+h1 em{font-style:italic;font-weight:700;color:var(--orange-d)}
+.vit-intro{color:var(--muted);font-size:1.05rem;max-width:34rem}
+.vit-intro b{color:var(--deep)}
+.fact-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fact-chips span,.fact-chips a{display:inline-flex;align-items:center;gap:7px;background:var(--paper);border:1.5px solid var(--line);
+  padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:600;text-decoration:none;min-height:44px}
+.fact-chips a:hover{border-color:var(--orange);color:var(--orange-d)}
+.fact-chips .dot{width:8px;height:8px;border-radius:50%;background:var(--sage);flex:none}
+
+.glass-case{position:relative;border-radius:30px;padding:14px;
+  background:linear-gradient(160deg,#8a5a33,#6b421f 55%,#7d5028);
+  box-shadow:0 44px 80px -34px rgba(58,36,21,.55),inset 0 2px 0 rgba(255,220,170,.55)}
+.glass-case::before{content:"";position:absolute;inset:7px;border-radius:24px;border:2px solid rgba(255,214,160,.4);pointer-events:none;z-index:6}
+.glass-in{position:relative;border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,#fdf3df 0%,#fbeed3 58%,#f3dfba 100%)}
+.glass-in::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,0) 26%),
+             linear-gradient(250deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 30%)}
+.tray-rail{position:relative;z-index:2;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:30px 26px 26px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tray-rail::-webkit-scrollbar{display:none}
+.tray{flex:0 0 min(300px,78vw);scroll-snap-align:center;text-align:center;position:relative;padding:6px 4px 2px}
+.tray::after{content:"";position:absolute;left:2%;right:2%;bottom:-4px;height:16px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(107,66,31,.35),transparent 68%)}
+.plate{width:min(218px,58vw);aspect-ratio:1;margin:0 auto;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 50% 42%,#fffdf6 0 56%,#f1e4cb 72%,#e2cda6 100%);
+  box-shadow:0 20px 34px -16px rgba(58,36,21,.5),inset 0 0 0 2px rgba(180,140,90,.35);
+  display:grid;place-items:center;transition:transform .5s var(--spring)}
+.tray:hover .plate{transform:translateY(-6px) rotate(-1.2deg)}
+.plate img{width:80%;height:80%;object-fit:cover;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.plate .price-tag{position:absolute;right:-6px;bottom:16px;background:var(--orange);color:#fff;font-weight:800;
+  padding:8px 14px;border-radius:999px;transform:rotate(-5deg);box-shadow:0 12px 22px -10px rgba(200,90,16,.8);font-size:1.02rem}
+.tray h3{font-family:var(--serif);font-size:1.55rem;font-weight:650;color:var(--deep);line-height:1.08;margin-top:16px}
+.tray .desc{color:var(--muted);font-size:.93rem;margin-top:5px;min-height:2.7em}
+.tray .accord{font-family:var(--script);font-size:1.32rem;color:var(--sage);line-height:1.1;margin-top:4px}
+.add-btn{margin-top:13px;display:inline-flex;align-items:center;gap:9px;background:var(--deep);color:#fff;font-weight:700;
+  font-size:1rem;padding:13px 24px;border-radius:999px;min-height:50px;box-shadow:0 14px 26px -12px rgba(20,64,46,.75);
+  transition:transform .25s var(--spring),background .25s;position:relative;z-index:4}
+.add-btn:hover{transform:translateY(-2px)}
+.add-btn:active{transform:scale(.93)}
+.add-btn .plus{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--orange);
+  font-size:1.15rem;line-height:1;transition:transform .4s var(--spring)}
+.add-btn.added{background:var(--sage)}
+.add-btn.added .plus{transform:rotate(360deg);background:#fff;color:var(--sage)}
+.shelf-line{height:12px;margin:0 18px 14px;border-radius:6px;position:relative;z-index:1;
+  background:linear-gradient(180deg,#c99a63,#9a6c3c);box-shadow:0 10px 18px -8px rgba(58,36,21,.55)}
+#fog{position:absolute;inset:0;z-index:5;width:100%;height:100%;touch-action:pan-y;cursor:grab;border-radius:20px;
+  transition:opacity .9s var(--ease)}
+#fog.gone{opacity:0;pointer-events:none}
+.fog-hint{position:absolute;z-index:7;left:50%;top:44%;transform:translate(-50%,-50%) rotate(-3deg);text-align:center;
+  pointer-events:none;transition:opacity .6s;width:min(92%,560px)}
+.fog-hint .fh-big{font-family:var(--script);font-size:clamp(2.2rem,6.4vw,3.6rem);font-weight:700;color:var(--deep);line-height:1;
+  text-shadow:0 2px 0 rgba(255,255,255,.8)}
+.fog-hint .fh-small{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--orange-d);margin-top:8px}
+.fog-hint.gone{opacity:0}
+.fog-skip{position:absolute;z-index:8;right:16px;bottom:16px;background:rgba(255,253,246,.94);color:var(--deep);
+  font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(58,36,21,.6);transition:opacity .5s}
+.fog-skip.gone{opacity:0;pointer-events:none}
+.vit-ctl{display:flex;align-items:center;gap:12px;margin-top:16px}
+.arrow-btn{width:52px;height:52px;border-radius:50%;background:var(--paper);border:1.5px solid var(--line);
+  font-size:1.35rem;display:grid;place-items:center;flex:none;transition:.3s var(--spring)}
+.arrow-btn:hover{background:var(--deep);color:#fff}
+.arrow-btn:active{transform:scale(.9)}
+.vit-count{font-family:var(--serif);font-weight:700;color:var(--deep);font-size:1.1rem;white-space:nowrap}
+.vit-progress{flex:1;height:6px;border-radius:99px;background:rgba(58,36,21,.13);overflow:hidden}
+.vit-progress i{display:block;height:100%;width:14%;border-radius:99px;background:linear-gradient(90deg,var(--sage),var(--orange));transition:width .5s var(--ease)}
+.source-note{color:var(--muted);font-size:.86rem;margin-top:12px}
+.source-note b{color:var(--deep)}
+
+/* ---------- chalkboard drinks ---------- */
+section{padding:64px 0 6px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:24px}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.02;color:var(--deep)}
+h2 em{font-style:italic;font-weight:700;color:var(--orange-d)}
+.sec-head p{color:var(--muted);max-width:30rem}
+.chalkboard{border-radius:26px;padding:clamp(22px,4vw,44px);color:#f4efe2;position:relative;overflow:hidden;
+  background:radial-gradient(700px 420px at 88% -10%,rgba(191,227,206,.16),transparent 62%),
+             linear-gradient(155deg,#1a4a35,#0f3524 72%);
+  border:10px solid #6b421f;box-shadow:0 44px 80px -36px rgba(13,47,33,.8),inset 0 0 60px rgba(0,0,0,.35)}
+.chalkboard::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(300px 120px at 18% 8%,rgba(255,255,255,.09),transparent 70%),
+             radial-gradient(380px 160px at 82% 92%,rgba(255,255,255,.07),transparent 70%)}
+.chalk-title{font-family:var(--script);font-size:clamp(2.1rem,5vw,3rem);color:#ffe3c2;line-height:1;transform:rotate(-1.2deg);display:inline-block}
+.chalk-sub{color:#cfe3d6;margin-top:8px;max-width:36rem;position:relative;z-index:1}
+.drink-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 44px;margin-top:26px;position:relative;z-index:1}
+.drink{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:2px dashed rgba(244,239,226,.28)}
+.drink img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none;border:3px solid rgba(244,239,226,.85)}
+.drink .d-t{flex:1;min-width:0}
+.drink .d-t b{font-family:var(--serif);font-size:1.22rem;font-weight:650;display:block;line-height:1.12}
+.drink .d-t small{color:#bcd8c7;font-size:.86rem}
+.drink .d-p{font-family:var(--script);font-size:1.65rem;font-weight:700;color:#ffe3c2;white-space:nowrap}
+.drink .add-btn{margin-top:0;padding:10px 16px;min-height:46px;background:#f4efe2;color:var(--deep);box-shadow:none;font-size:.92rem}
+.drink .add-btn .plus{background:var(--orange);color:#fff;width:22px;height:22px}
+.drink .add-btn.added{background:var(--mint);color:var(--deep)}
+.chalk-foot{margin-top:22px;color:#cfe3d6;font-size:.94rem;position:relative;z-index:1}
+.chalk-foot b{color:#ffe3c2}
+.chalk-foot .script{font-family:var(--script);font-size:1.45rem;color:var(--apricot)}
+
+/* ---------- café table ---------- */
+.table-wood{border-radius:30px;padding:clamp(20px,4vw,40px);position:relative;overflow:hidden;color:var(--cream);
+  background:
+    radial-gradient(900px 480px at 50% -12%,rgba(255,214,160,.35),transparent 62%),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 2px,transparent 2px 148px),
+    linear-gradient(180deg,#8a5a33,#74481f 60%,#633c17);
+  box-shadow:0 44px 80px -36px rgba(58,36,21,.75)}
+.table-wood::before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,232,200,.35);border-radius:22px;pointer-events:none}
+.table-top{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.table-top h2{color:#fff8ec}
+.table-top h2 em{color:var(--apricot)}
+.table-top .k-script{color:#ffd9ae}
+.mode-seg{display:flex;background:rgba(255,248,236,.16);border:1.5px solid rgba(255,248,236,.4);border-radius:999px;padding:4px}
+.mode-seg button{padding:10px 20px;border-radius:999px;font-weight:700;color:#ffe9cf;min-height:46px;transition:.3s var(--spring)}
+.mode-seg button.on{background:#fff8ec;color:var(--deep);transform:scale(1.03)}
+.table-plates{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:26px}
+.tplate{background:var(--paper);color:var(--choco);border-radius:24px;padding:16px;display:flex;gap:14px;align-items:flex-start;
+  box-shadow:0 24px 40px -22px rgba(0,0,0,.6);animation:land .65s var(--spring)}
+@keyframes land{from{opacity:0;transform:translateY(-34px) rotate(-3deg) scale(.92)}}
+.tplate img{width:66px;height:66px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 10px 20px -10px rgba(58,36,21,.6)}
+.tplate .tp-t{flex:1;min-width:0}
+.tplate .tp-t b{font-family:var(--serif);font-size:1.18rem;color:var(--deep);display:block;line-height:1.12}
+.tplate .tp-unit{color:var(--muted);font-size:.87rem}
+.tplate .tp-line{font-weight:800;color:var(--orange-d);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:4px;background:var(--mint-soft);border-radius:999px;padding:3px;margin-top:10px;width:max-content}
+.qty button{width:40px;height:40px;min-height:40px;border-radius:50%;background:#fff;font-size:1.2rem;display:grid;place-items:center;
+  box-shadow:0 4px 10px rgba(58,36,21,.16);transition:transform .2s var(--spring)}
+.qty button:active{transform:scale(.85)}
+.qty b{min-width:28px;text-align:center}
+.tp-rm{color:var(--orange-d);font-weight:700;font-size:.86rem;padding:6px 2px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.tp-var{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tp-var label{font-size:.8rem;font-weight:700;color:var(--muted);display:grid;gap:3px}
+.tp-var select{font-family:inherit;font-weight:600;font-size:.9rem;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--choco);min-height:44px}
+.sirop-btn{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.88rem;min-height:44px;align-self:end}
+.sirop-btn.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.table-empty{position:relative;z-index:1;text-align:center;padding:44px 18px 34px;color:#ffe9cf}
+.table-empty .te-big{font-family:var(--script);font-size:clamp(2rem,5vw,2.8rem);color:#fff8ec;display:block;line-height:1.05}
+.table-empty p{margin-top:8px}
+.table-empty a{color:#ffd9ae;font-weight:700}
+.budget-zone{position:relative;z-index:1;margin-top:26px;background:rgba(255,248,236,.12);border:1.5px dashed rgba(255,232,200,.55);
+  border-radius:24px;padding:20px}
+.budget-zone h3{font-family:var(--serif);font-size:1.5rem;color:#fff8ec}
+.budget-zone p{color:#ffe9cf;font-size:.95rem;margin-top:5px;max-width:40rem}
+.budget-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.budget-chip{padding:13px 22px;border-radius:999px;border:2px solid rgba(255,248,236,.55);color:#fff8ec;font-weight:800;
+  font-size:1.05rem;min-height:52px;transition:.3s var(--spring)}
+.budget-chip:hover{transform:translateY(-2px)}
+.budget-chip.on{background:var(--orange);border-color:var(--orange);color:#fff;transform:scale(1.05)}
+.budget-add{background:#fff8ec;color:var(--deep);font-weight:800;padding:14px 24px;border-radius:999px;min-height:52px;
+  transition:transform .25s var(--spring)}
+.budget-add:active{transform:scale(.94)}
+.table-foot{position:relative;z-index:1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px}
+.table-total{margin-right:auto}
+.table-total small{display:block;color:#ffd9ae;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.table-total b{font-family:var(--serif);font-size:2.4rem;color:#fff8ec;line-height:1}
+.btn-addition{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;font-weight:800;font-size:1.05rem;
+  padding:16px 28px;border-radius:999px;min-height:56px;box-shadow:0 18px 34px -14px rgba(0,0,0,.65);transition:transform .25s var(--spring)}
+.btn-addition:active{transform:scale(.94)}
+.btn-clear{background:transparent;border:2px solid rgba(255,248,236,.6);color:#fff8ec;font-weight:700;
+  padding:14px 22px;border-radius:999px;min-height:56px;transition:.25s}
+.btn-clear:hover{border-color:#fff;background:rgba(255,248,236,.14)}
+.undo-bar{position:relative;z-index:2;display:none;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;
+  background:#fff8ec;color:var(--deep);border-radius:18px;padding:14px 18px;font-weight:600;box-shadow:0 20px 36px -20px rgba(0,0,0,.6)}
+.undo-bar.show{display:flex;animation:land .5s var(--spring)}
+.undo-bar .script{font-family:var(--script);font-size:1.5rem;color:var(--orange-d)}
+.undo-bar button{background:var(--deep);color:#fff;font-weight:800;padding:11px 20px;border-radius:999px;min-height:46px}
+</style>
+</head>
+<body>
+<a class="skip" href="#vitrine">Aller à la vitrine</a>
+<a class="skip" href="#table">Aller à ma table</a>
+<header>
+  <div class="awning" aria-hidden="true"></div>
+  <div class="head-bar">
+    <a class="brand" href="#vitrine" aria-label="Ma Douce, retour à la vitrine">
+      <img src="img/m5.svg" alt="" width="46" height="46" onerror="this.style.display='none'">
+      <span><span class="bn">Ma Douce</span><span class="bs">Pâtisserie · Salon de thé</span></span>
+    </a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="#vitrine">La vitrine</a>
+      <a href="#boissons">Boissons</a>
+      <a href="#table">Ma table</a>
+      <a href="#infos">Infos</a>
+    </nav>
+    <a class="head-tel" href="tel:+33767189848" aria-label="Appeler Ma Douce au 07 67 18 98 48">☎ <span>07 67 18 98 48</span></a>
+  </div>
+</header>
+<main class="wrap">
+
+<!-- ===== LA VITRINE ===== -->
+<section class="vitrine-sec" id="vitrine" aria-labelledby="vitrine-title">
+  <div class="vit-head">
+    <div>
+      <span class="k-script">essuyez la vitrine…</span>
+      <h1 id="vitrine-title">C'est frais <em>du matin.</em></h1>
+    </div>
+    <div>
+      <p class="vit-intro"><b>Aurélie et Antoine</b>, couple en reconversion, ont ouvert leur labo et salon de thé début 2026 au Camas. Ici, <b>tout est fait maison, sur place</b> — la vitrine se remplit le matin, les plateaux glissent, vous choisissez.</p>
+      <div class="fact-chips">
+        <span><i class="dot"></i>152 boulevard Chave · 13005 Marseille</span>
+        <span>mar.–sam. 10h–18h30 <em>(à confirmer)</em></span>
+        <a href="https://www.instagram.com/madouce.patisserie/" target="_blank" rel="noopener">@madouce.patisserie</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-case">
+    <div class="glass-in" id="glassIn">
+      <div class="tray-rail" id="trayRail" tabindex="0" role="region" aria-label="Plateaux de pâtisseries, faites défiler horizontalement">
+        <article class="tray" data-id="citron">
+          <div class="plate"><img src="img/m6.svg" alt="Part de tarte au citron dorée sur assiette" loading="eager" onerror="this.onerror=null;this.src='img/m7.svg'"><span class="price-tag">5,50&nbsp;€</span></div>
+          <h3>Le Citron</h3>
+          <p class="desc">Le rayon de soleil de la vitrine, acidulé et doré.</p>
+          <p class="accord">accord suggéré : thé vert au jasmin</p>
+          <button class="add-btn" data-add="citron"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+        <article class="tray" data-id="flan">
+          <div class="plate"><img src="img/m8.svg" alt="Part de flan pâtissier crémeux" loading="lazy" onerror="this.onerror=null;this.src='img/m9.svg'"><span class="price-tag">4,50&nbsp;€</span></div>
+          <h3>Le Flan</h3>
+          <p class="desc">La part généreuse et fondante des habitués du matin.</p>
+          <p class="accord">accord suggéré : thé noir doux</p>
+          <button class="add-btn" data-add="flan"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+        <article class="tray" data-id="tirami">
+          <div class="plate"><img src="img/m10.svg" alt="Chou tiramisu saupoudré de cacao" loading="lazy" onerror="this.onerror=null;this.src='img/m11.svg'"><span class="price-tag">5,00&nbsp;€</span></div>
+          <h3>Le Tirami-chou</h3>
+          <p class="desc">Quand le tiramisu rencontre le chou, en douceur.</p>
+          <p class="accord">accord suggéré : thé noir fumé léger</p>
+          <button class="add-btn" data-add="tirami"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+        <article class="tray" data-id="chou">
+          <div class="plate"><img src="img/m12.svg" alt="Chou vanille-pistache couronné de crème" loading="lazy" onerror="this.onerror=null;this.src='img/m13.svg'"><span class="price-tag">5,00&nbsp;€</span></div>
+          <h3>Chou vanille-pistache</h3>
+          <p class="desc">Vanille et pistache, en équilibre tout doux.</p>
+          <p class="accord">accord suggéré : thé vert à la pistache</p>
+          <button class="add-btn" data-add="chou"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+        <article class="tray" data-id="pomme">
+          <div class="plate"><img src="img/m14.svg" alt="Tarte pomme-spéculos caramélisée" loading="lazy" onerror="this.onerror=null;this.src='img/m15.svg'"><span class="price-tag">6,00&nbsp;€</span></div>
+          <h3>Pomme-spéculos</h3>
+          <p class="desc">Pomme fondante et spéculos, le goûter d'automne.</p>
+          <p class="accord">accord suggéré : rooibos cannelle</p>
+          <button class="add-btn" data-add="pomme"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+        <article class="tray" data-id="passion">
+          <div class="plate"><img src="img/m16.svg" alt="Entremets passion, dulcey et pécan" loading="lazy" onerror="this.onerror=null;this.src='img/m17.svg'"><span class="price-tag">6,50&nbsp;€</span></div>
+          <h3>Passion-dulcey-pécan</h3>
+          <p class="desc">Passion, dulcey et pécan — le plus audacieux des plateaux.</p>
+          <p class="accord">accord suggéré : thé blanc fruité</p>
+          <button class="add-btn" data-add="passion"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+        <article class="tray" data-id="trianon">
+          <div class="plate"><img src="img/m18.svg" alt="Part de trianon chocolat praliné" loading="lazy" onerror="this.onerror=null;this.src='img/m19.svg'"><span class="price-tag">5,50&nbsp;€</span></div>
+          <h3>Le Trianon</h3>
+          <p class="desc">Le grand classique chocolat, qui rassure tout le monde.</p>
+          <p class="accord">accord suggéré : thé noir aux agrumes</p>
+          <button class="add-btn" data-add="trianon"><span class="plus" aria-hidden="true">+</span> Poser sur ma table</button>
+        </article>
+      </div>
+      <div class="shelf-line" aria-hidden="true"></div>
+      <canvas id="fog" tabindex="0" role="button" aria-label="Vitrine embuée : essuyez avec le doigt ou la souris, ou appuyez sur Entrée pour la dégager"></canvas>
+      <div class="fog-hint" id="fogHint" aria-hidden="true">
+        <div class="fh-big">essuyez la vitrine…</div>
+        <div class="fh-small">c'est frais du matin</div>
+      </div>
+      <button class="fog-skip" id="fogSkip">Voir la vitrine →</button>
+    </div>
+  </div>
+  <div class="vit-ctl">
+    <button class="arrow-btn" id="trayPrev" aria-label="Plateau précédent">←</button>
+    <span class="vit-count" id="vitCount" aria-live="polite">1 / 7</span>
+    <div class="vit-progress" aria-hidden="true"><i id="vitProg"></i></div>
+    <button class="arrow-btn" id="trayNext" aria-label="Plateau suivant">→</button>
+  </div>
+  <p class="source-note">Carte pâtisserie publiée par la maison sur Instagram le <b>29/09/2026</b> — prix repris tels quels. Descriptions et accords thé sont des suggestions de présentation, à confirmer au comptoir ; l'accord mets &amp; thé de la maison se fait avec <b>Maison Luciole</b>. La vitrine du jour peut varier.</p>
+</section>
+
+<!-- ===== ARDOISE BOISSONS ===== -->
+<section id="boissons" aria-labelledby="boissons-title">
+  <div class="sec-head">
+    <div>
+      <span class="k-script">à l'ardoise, à la craie</span>
+      <h2 id="boissons-title">Les boissons <em>du comptoir</em></h2>
+    </div>
+    <p>Cafés, lattes gourmands, matcha et citronnade maison. Choisissez, ça atterrit sur votre table — lait végétal sans supplément, sirop +0,50&nbsp;€.</p>
+  </div>
+  <div class="chalkboard">
+    <span class="chalk-title">— boissons —</span>
+    <p class="chalk-sub">Écrites à la craie le matin, servies toute la journée, sur place dans le patio caché ou à emporter.</p>
+    <div class="drink-grid" id="drinkGrid"></div>
+    <p class="chalk-foot"><span class="script">lait végétal sans supplément</span> · avoine ou coco selon arrivage, à confirmer avec la maison — dites votre préférence sur votre table. Sirop au choix <b>+0,50&nbsp;€</b>. Carte boissons Instagram du <b>27/10/2026</b>.</p>
+  </div>
+</section>
+
+<!-- ===== MA TABLE ===== -->
+<section id="table" aria-labelledby="table-title">
+  <div class="table-wood">
+    <div class="table-top">
+      <div>
+        <span class="k-script">votre sélection, posée devant vous</span>
+        <h2 id="table-title">Ma table <em>au café</em></h2>
+      </div>
+      <div class="mode-seg" role="group" aria-label="Sur place ou à emporter">
+        <button id="modePlace" class="on" aria-pressed="true">Sur place</button>
+        <button id="modeEmporter" aria-pressed="false">À emporter</button>
+      </div>
+    </div>
+    <div class="table-plates" id="tablePlates"></div>
+    <div class="table-empty" id="tableEmpty">
+      <span class="te-big">la table est encore vide…</span>
+      <p>Un passage à la <a href="#vitrine">vitrine</a>, un coup d'œil à <a href="#boissons">l'ardoise</a>, et les assiettes atterrissent ici.</p>
+    </div>
+    <div class="budget-zone">
+      <h3>Coffret ou gâteau de saison ?</h3>
+      <p>Le prix dépend de la saison et de la taille — il se confirme avec la maison. Indiquez simplement votre budget, ce n'est <b>pas un tarif</b> : il partira dans votre addition comme repère.</p>
+      <div class="budget-row" role="group" aria-label="Choisir un budget indicatif">
+        <button class="budget-chip" data-budget="15" aria-pressed="false">15&nbsp;€</button>
+        <button class="budget-chip" data-budget="25" aria-pressed="false">25&nbsp;€</button>
+        <button class="budget-chip" data-budget="40" aria-pressed="false">40&nbsp;€</button>
+        <button class="budget-chip" data-budget="60" aria-pressed="false">60&nbsp;€</button>
+        <button class="budget-add" id="budgetAdd">Ajouter à ma table</button>
+      </div>
+    </div>
+    <div class="undo-bar" id="undoBar" role="status">
+      <span class="script" id="undoMsg">table débarrassée !</span>
+      <span id="undoDetail"></span>
+      <button id="undoBtn">Restaurer</button>
+    </div>
+    <div class="table-foot">
+      <div class="table-total"><small>Total de la table</small><b id="tableTotal">0,00&nbsp;€</b></div>
+      <button class="btn-clear" id="clearTable">Tout effacer</button>
+      <button class="btn-addition" id="openAddition">Voir l'addition →</button>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ---------- histoire / patio ---------- */
+.story{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,4.5vw,58px);align-items:center}
+.story-photos{position:relative;padding-bottom:52px}
+.story-photos .ph-main{width:86%;aspect-ratio:4/4.4;object-fit:cover;border-radius:26px;border:8px solid var(--paper);
+  box-shadow:0 36px 64px -30px rgba(58,36,21,.55);transform:rotate(-1.4deg)}
+.story-photos .ph-sign{position:absolute;right:0;bottom:0;width:62%;aspect-ratio:2.05;object-fit:cover;border-radius:18px;
+  border:7px solid var(--paper);box-shadow:0 30px 52px -26px rgba(58,36,21,.6);transform:rotate(2.2deg)}
+.amb-tag{position:absolute;left:2%;bottom:64px;z-index:3;background:rgba(255,253,246,.94);color:var(--deep);font-size:.78rem;font-weight:700;padding:7px 13px;border-radius:999px;transform:rotate(-2deg);box-shadow:0 10px 22px -12px rgba(58,36,21,.6)}
+.story-photos .ph-labo{position:absolute;right:4%;top:-26px;width:34%;aspect-ratio:3/3.8;object-fit:cover;border-radius:18px;
+  border:7px solid var(--paper);box-shadow:0 30px 52px -26px rgba(58,36,21,.6);transform:rotate(3deg)}
+.story p{color:var(--muted);margin-top:16px;max-width:33rem;font-size:1.04rem}
+.story p b{color:var(--deep)}
+.story-points{margin-top:24px;display:grid;gap:12px}
+.story-points li{list-style:none;display:flex;gap:14px;align-items:flex-start;background:var(--paper);
+  border:1.5px solid var(--line);border-radius:20px;padding:15px 18px}
+.story-points .sp-ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--mint-soft);
+  display:grid;place-items:center;font-size:1.25rem}
+.story-points b{color:var(--deep);display:block}
+.story-points span{color:var(--muted);font-size:.94rem}
+
+/* ---------- infos ---------- */
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.info{background:var(--paper);border:1.5px solid var(--line);border-radius:26px;padding:26px 24px;
+  box-shadow:0 24px 44px -30px rgba(58,36,21,.45)}
+.info .k-script{font-size:1.6rem}
+.info h3{font-family:var(--serif);font-size:1.55rem;color:var(--deep);margin:2px 0 10px}
+.info p,.info li{color:var(--muted);font-size:.97rem}
+.info ul{list-style:none}
+.info li{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.info li:last-child{border:0}
+.info a.big-link{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--orange-d);
+  text-decoration:none;min-height:46px;font-size:1.06rem}
+.info a.big-link:hover{text-decoration:underline;text-underline-offset:4px}
+.info .warn{background:#fff0da;border:1.5px dashed var(--orange);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:.9rem;color:var(--choco)}
+
+/* ---------- footer ---------- */
+footer{margin-top:76px;background:var(--deep2);color:#e9dcc6;border-radius:40px 40px 0 0;
+  padding:54px 0 calc(120px + var(--safe-b))}
+.foot-in{max-width:1240px;margin:0 auto;padding:0 18px}
+.foot-word{font-family:var(--script);font-size:clamp(3rem,9vw,6rem);color:rgba(255,248,236,.92);line-height:1;text-align:center}
+.foot-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:36px;margin-top:36px;padding-top:34px;
+  border-top:1px solid rgba(255,248,236,.18)}
+footer h4{font-family:var(--serif);color:#fff8ec;font-size:1.3rem;margin-bottom:12px}
+footer p,footer li{color:#cbb99f;font-size:.94rem}
+footer ul{list-style:none;display:grid;gap:2px}
+footer a{color:#e9dcc6;text-decoration:none;display:inline-flex;align-items:center;min-height:42px}
+footer a:hover{color:var(--apricot)}
+.foot-legal{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,248,236,.18);
+  font-size:.85rem;color:#b7a58c;display:grid;gap:7px}
+.foot-legal b{color:#e9dcc6}
+
+/* ---------- thumb bar ---------- */
+.thumb-bar{position:fixed;left:50%;z-index:90;width:min(680px,calc(100vw - 24px));
+  bottom:calc(12px + var(--safe-b));transform:translate(-50%,0);
+  background:linear-gradient(100deg,var(--deep2),var(--deep) 60%,#1a4d36);color:var(--cream);
+  border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 30px 56px -18px rgba(13,47,33,.8);border:1px solid rgba(255,248,236,.28)}
+.thumb-bar.bump{animation:bump .5s var(--spring)}
+@keyframes bump{35%{transform:translate(-50%,-7px) scale(1.02)}}
+.tb-info{flex:1;min-width:0;line-height:1.15}
+.tb-info b{display:block;font-size:1.18rem;white-space:nowrap}
+.tb-info span{white-space:nowrap}
+.tb-info span{font-size:.83rem;color:var(--mint)}
+.tb-btn{flex:none;font-weight:800;padding:13px 20px;border-radius:999px;min-height:50px;transition:transform .25s var(--spring)}
+.tb-btn:active{transform:scale(.93)}
+.tb-table{background:rgba(255,248,236,.16);color:#fff8ec;border:1.5px solid rgba(255,248,236,.45)}
+.tb-addition{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;
+  box-shadow:0 14px 26px -12px rgba(200,90,16,.85)}
+body{padding-bottom:0}
+
+/* ---------- addition overlay ---------- */
+.overlay{display:none;position:fixed;inset:0;z-index:110;background:rgba(13,47,33,.62);backdrop-filter:blur(3px)}
+.overlay.open{display:block;animation:fadeIn .35s var(--ease)}
+@keyframes fadeIn{from{opacity:0}}
+.addition{display:none;position:fixed;z-index:120;left:50%;top:50%;width:min(560px,calc(100vw - 24px));
+  max-height:calc(100dvh - 28px);overflow:auto;border-radius:14px 14px 26px 26px;
+  background:linear-gradient(180deg,#fffdf6,#fff6e2);box-shadow:0 44px 90px -30px rgba(0,0,0,.6);
+  transform:translate(-50%,-50%) rotate(-.6deg)}
+.addition.open{display:block;animation:addIn .55s var(--spring)}
+@keyframes addIn{from{opacity:0;transform:translate(-50%,-44%) rotate(-2deg) scale(.94)}}
+.addition::before{content:"";position:sticky;top:0;display:block;height:14px;z-index:3;
+  background:linear-gradient(45deg,transparent 33.333%,#fffdf6 33.333%,#fffdf6 66.667%,transparent 66.667%),
+             linear-gradient(-45deg,transparent 33.333%,#fffdf6 33.333%,#fffdf6 66.667%,transparent 66.667%);
+  background-size:16px 32px;background-position:0 -16px;filter:drop-shadow(0 2px 2px rgba(58,36,21,.15))}
+.add-top{position:sticky;top:0;z-index:2;display:flex;gap:10px;padding:14px 16px 12px;
+  background:linear-gradient(180deg,#fffdf6 78%,rgba(255,253,246,0))}
+.add-back{flex:1;background:var(--deep);color:#fff;font-weight:800;font-size:1rem;padding:14px 18px;
+  border-radius:999px;min-height:52px;text-align:left;transition:transform .25s var(--spring)}
+.add-back:active{transform:scale(.96)}
+.add-clear{background:#fff0da;border:2px solid var(--orange);color:var(--orange-d);font-weight:800;
+  padding:14px 18px;border-radius:999px;min-height:52px}
+.add-body{padding:6px 26px 28px}
+.add-head{text-align:center;border-bottom:2px dashed var(--line);padding-bottom:16px}
+.add-head .ah-script{font-family:var(--script);font-size:2.6rem;color:var(--deep);line-height:1}
+.add-head p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.add-lines{margin-top:8px}
+.add-line{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);
+  font-family:var(--script);font-size:1.55rem;color:var(--choco);line-height:1.15}
+.add-line .al-name{flex:1;min-width:0}
+.add-line .al-name small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:600}
+.add-line .al-price{font-weight:700;color:var(--deep);white-space:nowrap}
+.add-empty{text-align:center;padding:30px 8px;color:var(--muted)}
+.add-empty .script{font-family:var(--script);font-size:2rem;color:var(--deep);display:block}
+.add-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px;
+  font-family:var(--script);font-size:2rem;color:var(--deep)}
+.add-total b{font-size:2.4rem}
+.add-note{color:var(--muted);font-size:.9rem;margin-top:6px}
+.add-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.add-form label{font-size:.82rem;font-weight:700;color:var(--muted);display:grid;gap:5px}
+.add-form input{font-family:inherit;font-size:1rem;font-weight:600;padding:13px 14px;border-radius:14px;
+  border:1.5px solid var(--line);background:#fff;color:var(--choco);min-height:50px;width:100%}
+.add-actions{display:grid;gap:10px;margin-top:20px}
+.add-actions .btn-copy{background:var(--deep);color:#fff;font-weight:800;font-size:1.02rem;padding:16px;
+  border-radius:999px;min-height:56px;transition:transform .25s var(--spring)}
+.add-actions .btn-copy:active{transform:scale(.96)}
+.add-actions a{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:1.02rem;
+  padding:16px;border-radius:999px;min-height:56px;text-decoration:none;text-align:center}
+.btn-ig{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;
+  box-shadow:0 16px 30px -14px rgba(200,90,16,.8)}
+.btn-tel{background:#fff;border:2px solid var(--deep);color:var(--deep)}
+.add-undo{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;background:var(--mint-soft);
+  border-radius:16px;padding:13px 16px;font-weight:600;color:var(--deep)}
+.add-undo.show{display:flex}
+.add-undo button{background:var(--deep);color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;min-height:46px}
+
+.toast{position:fixed;left:50%;z-index:140;bottom:calc(96px + var(--safe-b));
+  transform:translate(-50%,24px);opacity:0;background:var(--deep);color:#fff;padding:14px 24px;border-radius:999px;
+  font-weight:700;box-shadow:0 20px 44px -14px rgba(0,0,0,.5);transition:.5s var(--spring);
+  max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.fly{position:fixed;z-index:130;border-radius:50%;object-fit:cover;pointer-events:none;
+  box-shadow:0 24px 44px -14px rgba(58,36,21,.6)}
+
+@media (max-width:980px){
+  nav.main{display:none}
+  .vit-head{grid-template-columns:1fr;gap:14px}
+  .story{grid-template-columns:1fr}
+  .infos{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .head-bar{padding:18px 12px 8px;gap:8px}
+  .brand img{width:40px;height:40px}
+  .brand .bn{font-size:1.65rem}
+  .brand .bs{display:none}
+  .head-tel{padding:10px 14px;font-size:.92rem}
+  .wrap{padding:0 12px}
+  section{padding:48px 0 4px}
+  .vitrine-sec{padding-top:18px}
+  .glass-case{padding:9px;border-radius:24px}
+  .tray-rail{gap:12px;padding:22px 14px 20px}
+  .tray{flex-basis:min(262px,79vw)}
+  .plate{width:min(178px,50vw)}
+  .tray h3{font-size:1.38rem;margin-top:12px}
+  .tray .desc{min-height:0;font-size:.9rem}
+  .tray .accord{font-size:1.22rem}
+  .tray-rail{padding:18px 14px 16px}
+  .drink-grid{grid-template-columns:1fr;gap:0}
+  .chalkboard{border-width:7px;padding:20px 16px}
+  .drink img{width:50px;height:50px}
+  .drink .d-t b{font-size:1.1rem}
+  .drink .add-btn{padding:10px 13px;font-size:.88rem}
+  .table-plates{grid-template-columns:1fr}
+  .add-form{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .tb-info b{font-size:.98rem}
+  .tb-btn{padding:12px 15px;font-size:.94rem}
+  .fact-chips{gap:6px;margin-top:12px}
+  .fact-chips span,.fact-chips a{padding:7px 12px;font-size:.83rem;min-height:40px}
+  .vit-intro{font-size:.98rem}
+  .thumb-bar{gap:8px;width:calc(100vw - 16px)}
+  .tb-btn{padding:12px 14px}
+  .story-photos .ph-labo{display:none}
+  .story-photos .ph-main{width:92%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #fog,.fog-hint,.fog-skip{display:none!important}
+}
+</style>
+
+<!-- ===== HISTOIRE & PATIO ===== -->
+<section id="histoire" aria-labelledby="histoire-title">
+  <div class="story">
+    <div class="story-photos">
+      <img class="ph-main" src="img/m20.svg" alt="Photo d'ambiance : patio de café verdoyant" loading="lazy" onerror="this.onerror=null;this.src='img/m21.svg'">
+      <img class="ph-labo" src="img/m22.svg" alt="Photo d'ambiance : pochage de crème en laboratoire" loading="lazy" onerror="this.style.display='none'">
+      <span class="amb-tag">photos d'ambiance — l'enseigne, elle, est la vraie</span>
+      <img class="ph-sign" src="img/m23.svg" alt="L'enseigne orange Ma Douce, boulevard Chave" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <span class="k-script">derrière la vitrine</span>
+      <h2 id="histoire-title">Aurélie &amp; Antoine, <em>le labo et le patio</em></h2>
+      <p>Un couple en reconversion, un laboratoire ouvert sur le salon de thé, et l'envie simple de bien faire : <b>tout est fabriqué sur place</b>, des pâtisseries du matin aux boissons du comptoir.</p>
+      <p>On s'installe dedans, ou dans le <b>patio-jardin caché</b> derrière la boutique. Le midi, une proposition salée complète la vitrine sucrée.</p>
+      <ul class="story-points">
+        <li><span class="sp-ic" aria-hidden="true">🍵</span><div><b>Accord mets &amp; thé — Maison Luciole</b><span>Chaque pâtisserie trouve son thé ; demandez l'accord du jour au comptoir.</span></div></li>
+        <li><span class="sp-ic" aria-hidden="true">🌿</span><div><b>Le patio caché</b><span>Un jardin au calme, à deux pas du boulevard Chave, pour le goûter ou le café du matin.</span></div></li>
+        <li><span class="sp-ic" aria-hidden="true">🥗</span><div><b>Salé le midi</b><span>Le détail du jour se demande sur place ou par téléphone.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFOS ===== -->
+<section id="infos" aria-labelledby="infos-title">
+  <div class="sec-head">
+    <div>
+      <span class="k-script">avant de pousser la porte</span>
+      <h2 id="infos-title">Nous trouver, <em>nous écrire</em></h2>
+    </div>
+    <p>Quartier du Camas, boulevard Chave. Pour une bûche ou un gâteau de saison, un appel ou un message Instagram suffit pour lancer la conversation.</p>
+  </div>
+  <div class="infos">
+    <div class="info">
+      <span class="k-script">l'adresse</span>
+      <h3>152 boulevard Chave</h3>
+      <p>13005 Marseille — quartier du Camas.<br>Labo &amp; salon de thé, patio-jardin caché derrière la boutique.</p>
+      <a class="big-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ma+Douce+152+boulevard+Chave+13005+Marseille" target="_blank" rel="noopener">Ouvrir dans Maps →</a>
+    </div>
+    <div class="info">
+      <span class="k-script">les horaires</span>
+      <h3>Mar. – sam.</h3>
+      <ul>
+        <li><span>Mardi – samedi</span><b>10h – 18h30</b></li>
+        <li><span>Dimanche – lundi</span><span>fermé</span></li>
+      </ul>
+      <p class="warn">⚠️ Horaires <b>à confirmer</b> : les sources publiques divergent (certaines annoncent une ouverture à 9h le week-end). Un coup de fil avant de venir, et c'est réglé.</p>
+    </div>
+    <div class="info">
+      <span class="k-script">le contact</span>
+      <h3>Instagram &amp; téléphone</h3>
+      <p>La carte du jour, les bûches et les gâteaux de saison vivent sur Instagram.</p>
+      <a class="big-link" href="https://www.instagram.com/madouce.patisserie/" target="_blank" rel="noopener">@madouce.patisserie →</a><br>
+      <a class="big-link" href="tel:+33767189848">☎ 07 67 18 98 48</a>
+      <p style="margin-top:8px">Numéro public de la maison, notamment pour les réservations de bûches.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-word">Ma Douce</div>
+    <div class="foot-grid">
+      <div>
+        <h4>Pâtisserie &amp; salon de thé</h4>
+        <p>Aurélie et Antoine, labo et salon de thé ouverts début 2026 au 152 boulevard Chave, Marseille 13005. Tout fait maison sur place, accord mets &amp; thé Maison Luciole, patio caché, salé le midi.</p>
+      </div>
+      <div>
+        <h4>La boutique</h4>
+        <ul>
+          <li><a href="#vitrine">La vitrine du matin</a></li>
+          <li><a href="#boissons">L'ardoise des boissons</a></li>
+          <li><a href="#table">Ma table au café</a></li>
+          <li><a href="#infos">Adresse &amp; horaires</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Nous écrire</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/madouce.patisserie/" target="_blank" rel="noopener">Instagram @madouce.patisserie</a></li>
+          <li><a href="tel:+33767189848">07 67 18 98 48</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ma+Douce+152+boulevard+Chave+13005+Marseille" target="_blank" rel="noopener">152 boulevard Chave, 13005</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p><b>Page de démonstration</b> réalisée pour présenter Ma Douce — elle ne prend ni paiement ni commande en ligne : votre addition se prépare ici, puis s'envoie à la maison par Instagram ou téléphone.</p>
+      <p>Prix : carte pâtisserie Instagram du 29/09/2026 et carte boissons du 27/10/2026, repris tels quels. Coffret et gâteau de saison : prix à confirmer avec la maison, le budget indiqué n'est pas un tarif. Horaires mar.–sam. 10h–18h30 à confirmer (sources publiques divergentes). Note 4,9/5 sur 34 avis selon l'agrégateur Dufi (non vérifiée sur Google).</p>
+      <p>Photos : l'enseigne et le logo sont ceux de la maison ; les autres visuels sont des photos d'ambiance de démonstration et ne montrent pas les produits réels de Ma Douce.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- thumb bar -->
+<div class="thumb-bar" id="thumbBar">
+  <div class="tb-info"><b id="tbTotal">0,00&nbsp;€</b><span id="tbCount">table vide</span></div>
+  <button class="tb-btn tb-table" id="tbTable">Ma table</button>
+  <button class="tb-btn tb-addition" id="tbAddition">Addition</button>
+</div>
+
+<!-- addition -->
+<div class="overlay" id="overlay"></div>
+<div class="addition" id="addition" role="dialog" aria-modal="true" aria-labelledby="additionTitle">
+  <div class="add-top">
+    <button class="add-back" id="addBack">← Retour à la boutique</button>
+    <button class="add-clear" id="addClear">Tout effacer</button>
+  </div>
+  <div class="add-body">
+    <div class="add-head">
+      <div class="ah-script" id="additionTitle">l'addition</div>
+      <p>Ma Douce · 152 boulevard Chave, Marseille · <span id="addMode">sur place</span></p>
+    </div>
+    <div class="add-lines" id="addLines"></div>
+    <div class="add-total"><span>total</span><b id="addTotal">0,00&nbsp;€</b></div>
+    <p class="add-note">Cette addition <b>prépare</b> votre demande, elle ne la confirme pas : envoyez-la à la maison, qui validera disponibilité, prix du coffret/gâteau de saison et horaire avec vous.</p>
+    <div class="add-form">
+      <label>Votre prénom (optionnel)<input id="fName" type="text" autocomplete="given-name" placeholder="ex. Camille"></label>
+      <label>Jour &amp; heure souhaités (optionnel)<input id="fWhen" type="text" placeholder="ex. samedi vers 11h"></label>
+    </div>
+    <div class="add-undo" id="addUndo">
+      <span>Table débarrassée.</span>
+      <button id="addUndoBtn">Restaurer ma sélection</button>
+    </div>
+    <div class="add-actions">
+      <button class="btn-copy" id="copyAddition">Copier mon addition</button>
+      <a class="btn-ig" href="https://www.instagram.com/madouce.patisserie/" target="_blank" rel="noopener">Envoyer en message Instagram →</a>
+      <a class="btn-tel" href="tel:+33767189848">Ou appeler le 07 67 18 98 48</a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $ = function(s,c){return (c||document).querySelector(s);};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+function eur(n){return n.toFixed(2).replace(".",",")+"\u00a0€";}
+
+/* ---------- catalogue (prix Instagram 29/09 et 27/10/2026) ---------- */
+var CATALOG = {
+  citron:{name:"Le Citron",price:5.50,img:"img/m24.svg",kind:"pastry"},
+  flan:{name:"Le Flan",price:4.50,img:"img/m25.svg",kind:"pastry"},
+  tirami:{name:"Le Tirami-chou",price:5.00,img:"img/m26.svg",kind:"pastry"},
+  chou:{name:"Chou vanille-pistache",price:5.00,img:"img/m27.svg",kind:"pastry"},
+  pomme:{name:"Pomme-spéculos",price:6.00,img:"img/m28.svg",kind:"pastry"},
+  passion:{name:"Passion-dulcey-pécan",price:6.50,img:"img/m29.svg",kind:"pastry"},
+  trianon:{name:"Le Trianon",price:5.50,img:"img/m30.svg",kind:"pastry"},
+  espresso:{name:"Espresso",price:2.00,img:"img/m31.svg",kind:"drink",note:"court et franc"},
+  cappuccino:{name:"Cappuccino",price:4.00,img:"img/m32.svg",kind:"drink",note:"mousse de lait onctueuse",milk:true},
+  flatwhite:{name:"Flat white",price:4.50,img:"img/m33.svg",kind:"drink",note:"velouté, peu de mousse",milk:true},
+  pistachio:{name:"Pistachio latte",price:5.00,img:"img/m34.svg",kind:"drink",note:"pistache gourmande",milk:true},
+  peanut:{name:"Peanut-butter latte",price:5.00,img:"img/m35.svg",kind:"drink",note:"cacahuète crémeuse",milk:true},
+  matcha:{name:"Matcha latte",price:5.00,img:"img/m36.svg",kind:"drink",note:"vert tendre, lait chaud",milk:true},
+  icedmatcha:{name:"Iced matcha",price:6.00,img:"img/m37.svg",kind:"drink",note:"glacé, très frais",milk:true},
+  chai:{name:"Chai",price:4.00,img:"img/m38.svg",kind:"drink",note:"épices douces",milk:true},
+  chocolat:{name:"Chocolat chaud",price:4.50,img:"img/m39.svg",kind:"drink",note:"onctueux et réconfortant",milk:true},
+  citronnade:{name:"Citronnade",price:3.50,img:"img/m40.svg",kind:"drink",note:"fraîche et maison"}
+};
+var DRINK_ORDER=["espresso","cappuccino","flatwhite","pistachio","peanut","matcha","icedmatcha","chai","chocolat","citronnade"];
+
+/* ---------- état ---------- */
+var lines=[]; /* {key,id,qty,milk,sirop,budget} */
+var mode="place";
+var budgetSel=null;
+var undoSnap=null, undoTimer=null;
+
+function lineKey(l){return l.id+"|"+(l.milk||"")+"|"+(l.sirop?"s":"")+"|"+(l.budget||"");}
+function unitPrice(l){
+  if(l.id==="coffret") return l.budget||0;
+  var p=CATALOG[l.id].price;
+  if(l.sirop) p+=0.50;
+  return p;
+}
+function lineName(l){
+  if(l.id==="coffret") return "Coffret / gâteau de saison";
+  return CATALOG[l.id].name;
+}
+function lineImg(l){return l.id==="coffret"?"img/m41.svg":CATALOG[l.id].img;}
+function total(){return lines.reduce(function(s,l){return s+unitPrice(l)*l.qty;},0);}
+function count(){return lines.reduce(function(s,l){return s+l.qty;},0);}
+
+/* ---------- toast + chime ---------- */
+var toastEl=$("#toast"), toastTimer=null;
+function toast(msg){
+  toastEl.textContent=msg; toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2600);
+}
+var audioCtx=null;
+function chime(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+    if(!audioCtx) audioCtx=new AC();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var t=audioCtx.currentTime;
+    [880,1318.5].forEach(function(f,i){
+      var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.type="sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t+i*0.09);
+      g.gain.exponentialRampToValueAtTime(0.12,t+i*0.09+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+i*0.09+0.5);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t+i*0.09); o.stop(t+i*0.09+0.55);
+    });
+  }catch(e){}
+}
+
+/* ---------- boissons (ardoise) ---------- */
+var drinkGrid=$("#drinkGrid");
+DRINK_ORDER.forEach(function(id){
+  var d=CATALOG[id];
+  var row=document.createElement("div"); row.className="drink";
+  row.innerHTML='<img src="'+d.img+'" alt="'+d.name+'" loading="lazy" onerror="this.onerror=null;this.src=\'img/m42.svg\'">'+
+    '<div class="d-t"><b>'+d.name+'</b><small>'+d.note+(d.milk?" · lait végétal sans supplément":"")+'</small></div>'+
+    '<span class="d-p">'+eur(d.price)+'</span>'+
+    '<button class="add-btn" data-add="'+id+'" aria-label="Ajouter '+d.name+' à ma table"><span class="plus" aria-hidden="true">+</span> Ajouter</button>';
+  drinkGrid.appendChild(row);
+});
+
+/* ---------- ajout ---------- */
+function flyToTable(imgSrc, fromEl){
+  if(reduced||!fromEl) return;
+  try{
+    var r=fromEl.getBoundingClientRect(), t=$("#tbTable").getBoundingClientRect();
+    var img=document.createElement("img");
+    img.src=imgSrc; img.className="fly"; img.alt="";
+    img.style.left=(r.left+r.width/2-34)+"px"; img.style.top=(r.top+r.height/2-34)+"px";
+    img.style.width="68px"; img.style.height="68px";
+    document.body.appendChild(img);
+    var dx=(t.left+t.width/2)-(r.left+r.width/2), dy=(t.top+t.height/2)-(r.top+r.height/2);
+    var anim=img.animate([
+      {transform:"translate(0,0) scale(1) rotate(0deg)",opacity:1},
+      {transform:"translate("+(dx*0.55)+"px,"+(dy-90)+"px) scale(.72) rotate(9deg)",opacity:1,offset:.55},
+      {transform:"translate("+dx+"px,"+dy+"px) scale(.3) rotate(16deg)",opacity:.35}
+    ],{duration:780,easing:"cubic-bezier(.22,1,.36,1)"});
+    anim.onfinish=function(){img.remove();};
+    setTimeout(function(){if(img.parentNode)img.remove();},1100);
+  }catch(e){}
+}
+function addItem(id, btn){
+  var item=CATALOG[id]; if(!item) return;
+  var milk=item.milk?"classique":null;
+  var found=null;
+  lines.forEach(function(l){if(l.id===id&&(l.milk||null)===milk&&!l.sirop)found=l;});
+  if(found) found.qty++;
+  else lines.push({id:id,qty:1,milk:milk,sirop:false});
+  render();
+  chime();
+  var tray=btn.closest(".tray,.drink");
+  var imgEl=tray?tray.querySelector("img"):null;
+  flyToTable(item.img, imgEl||btn);
+  var plus=btn.querySelector(".plus");
+  var old=plus?plus.textContent:"+";
+  btn.classList.add("added"); if(plus)plus.textContent="✓";
+  setTimeout(function(){btn.classList.remove("added"); if(plus)plus.textContent=old;},800);
+  toast(item.name+" posé sur votre table · "+eur(total()));
+}
+document.addEventListener("click",function(e){
+  var btn=e.target.closest?e.target.closest("[data-add]"):null;
+  if(btn) addItem(btn.getAttribute("data-add"),btn);
+});
+
+/* ---------- rendu table ---------- */
+var platesEl=$("#tablePlates"), emptyEl=$("#tableEmpty");
+function render(){
+  platesEl.innerHTML="";
+  emptyEl.style.display=lines.length?"none":"block";
+  lines.forEach(function(l,idx){
+    var card=document.createElement("div"); card.className="tplate";
+    var varHtml="";
+    if(l.id!=="coffret"&&CATALOG[l.id].milk){
+      varHtml='<div class="tp-var"><label>Lait'+
+        '<select data-var="milk" data-idx="'+idx+'" aria-label="Choisir le lait pour '+lineName(l)+'">'+
+        ["classique","avoine","coco"].map(function(m){
+          var lbl=m==="classique"?"Classique":(m==="avoine"?"Avoine (végétal)":"Coco (végétal)");
+          return '<option value="'+m+'"'+(l.milk===m?" selected":"")+'>'+lbl+'</option>';
+        }).join("")+'</select></label>'+
+        '<button class="sirop-btn'+(l.sirop?" on":"")+'" data-var="sirop" data-idx="'+idx+'" aria-pressed="'+!!l.sirop+'">Sirop +0,50&nbsp;€</button></div>';
+    }
+    var sub=l.id==="coffret"
+      ? "budget indicatif "+eur(l.budget)+" · prix à confirmer"
+      : eur(unitPrice(l))+" pièce"+(l.sirop?" (sirop inclus)":"");
+    card.innerHTML='<img src="'+lineImg(l)+'" alt="" onerror="this.onerror=null;this.src=\'img/m43.svg\'">'+
+      '<div class="tp-t"><b>'+lineName(l)+'</b><span class="tp-unit">'+sub+'</span>'+varHtml+
+      '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'+
+      '<div class="qty"><button data-q="-1" data-idx="'+idx+'" aria-label="Retirer un '+lineName(l)+'">−</button>'+
+      '<b aria-label="Quantité">'+l.qty+'</b>'+
+      '<button data-q="1" data-idx="'+idx+'" aria-label="Ajouter un '+lineName(l)+'">+</button></div>'+
+      '<button class="tp-rm" data-rm="'+idx+'">retirer</button></div></div>'+
+      '<span class="tp-line">'+eur(unitPrice(l)*l.qty)+'</span>';
+    platesEl.appendChild(card);
+  });
+  $("#tableTotal").innerHTML=eur(total());
+  var c=count();
+  $("#tbTotal").innerHTML=eur(total());
+  $("#tbCount").textContent=c===0?"table vide"
+    :c+(c>1?" articles":" article")+" · "+(mode==="place"?"sur place":"à emporter");
+  renderAddition();
+}
+platesEl.addEventListener("click",function(e){
+  var q=e.target.closest?e.target.closest("[data-q]"):null;
+  var rm=e.target.closest?e.target.closest("[data-rm]"):null;
+  var si=e.target.closest?e.target.closest('[data-var="sirop"]'):null;
+  if(q){
+    var i=+q.getAttribute("data-idx"), d=+q.getAttribute("data-q");
+    lines[i].qty+=d;
+    if(lines[i].qty<=0){ snapshot("assiette retirée"); lines.splice(i,1); showUndo("une assiette en moins…"); }
+    render(); return;
+  }
+  if(rm){
+    var j=+rm.getAttribute("data-rm");
+    snapshot("assiette retirée"); lines.splice(j,1);
+    render(); showUndo("assiette retirée de la table"); return;
+  }
+  if(si){
+    var k=+si.getAttribute("data-idx");
+    lines[k].sirop=!lines[k].sirop; render(); return;
+  }
+});
+platesEl.addEventListener("change",function(e){
+  var sel=e.target.closest?e.target.closest('[data-var="milk"]'):null;
+  if(sel){ lines[+sel.getAttribute("data-idx")].milk=sel.value; render(); }
+});
+
+/* ---------- undo / tout effacer ---------- */
+function snapshot(){ undoSnap=JSON.parse(JSON.stringify(lines)); }
+function showUndo(msg){
+  if(!undoSnap||!undoSnap.length) return;
+  $("#undoMsg").textContent=msg||"table débarrassée !";
+  $("#undoDetail").textContent="Votre sélection précédente peut revenir en un tap.";
+  $("#undoBar").classList.add("show");
+  $("#addUndo").classList.add("show");
+  clearTimeout(undoTimer);
+  undoTimer=setTimeout(hideUndo,10000);
+}
+function hideUndo(){
+  $("#undoBar").classList.remove("show");
+  $("#addUndo").classList.remove("show");
+  undoSnap=null;
+}
+function restoreUndo(){
+  if(!undoSnap) return;
+  lines=JSON.parse(JSON.stringify(undoSnap));
+  hideUndo(); render(); chime();
+  toast("Sélection restaurée · "+eur(total()));
+}
+$("#undoBtn").addEventListener("click",restoreUndo);
+$("#addUndoBtn").addEventListener("click",restoreUndo);
+function clearAll(){
+  if(!lines.length){ toast("La table est déjà vide."); return; }
+  snapshot();
+  lines=[]; render();
+  showUndo("table débarrassée !");
+  toast("Table débarrassée — restauration possible 10 secondes.");
+}
+$("#clearTable").addEventListener("click",clearAll);
+$("#addClear").addEventListener("click",clearAll);
+
+/* ---------- mode + budget ---------- */
+function setMode(m){
+  mode=m;
+  $("#modePlace").classList.toggle("on",m==="place");
+  $("#modePlace").setAttribute("aria-pressed",m==="place");
+  $("#modeEmporter").classList.toggle("on",m==="emporter");
+  $("#modeEmporter").setAttribute("aria-pressed",m==="emporter");
+  render();
+}
+$("#modePlace").addEventListener("click",function(){setMode("place");});
+$("#modeEmporter").addEventListener("click",function(){setMode("emporter");});
+$$(".budget-chip").forEach(function(chip){
+  chip.addEventListener("click",function(){
+    budgetSel=+chip.getAttribute("data-budget");
+    $$(".budget-chip").forEach(function(c){
+      var on=c===chip; c.classList.toggle("on",on); c.setAttribute("aria-pressed",on);
+    });
+  });
+});
+$("#budgetAdd").addEventListener("click",function(){
+  if(!budgetSel){ toast("Choisissez d'abord un budget : 15, 25, 40 ou 60 €."); return; }
+  var found=null;
+  lines.forEach(function(l){if(l.id==="coffret")found=l;});
+  if(found){ found.budget=budgetSel; }
+  else lines.push({id:"coffret",qty:1,milk:null,sirop:false,budget:budgetSel});
+  render(); chime();
+  toast("Coffret / gâteau de saison ajouté — budget "+eur(budgetSel)+", prix à confirmer.");
+});
+
+/* ---------- addition ---------- */
+var addition=$("#addition"), overlay=$("#overlay"), lastFocus=null;
+function renderAddition(){
+  $("#addMode").textContent=mode==="place"?"sur place":"à emporter";
+  var box=$("#addLines");
+  if(!lines.length){
+    box.innerHTML='<div class="add-empty"><span class="script">rien sur la table…</span>Retournez à la vitrine, essuyez la buée, choisissez.</div>';
+  }else{
+    box.innerHTML=lines.map(function(l){
+      var detail=[];
+      if(l.id==="coffret") detail.push("budget indicatif "+eur(l.budget)+" — prix à confirmer avec la maison");
+      if(l.milk) detail.push("lait "+l.milk+(l.milk!=="classique"?" (végétal, sans supplément)":""));
+      if(l.sirop) detail.push("sirop +0,50 €");
+      return '<div class="add-line"><span class="al-name">'+l.qty+" × "+lineName(l)+
+        (detail.length?'<small>'+detail.join(" · ")+'</small>':"")+
+        '</span><span class="al-price">'+eur(unitPrice(l)*l.qty)+'</span></div>';
+    }).join("");
+  }
+  $("#addTotal").innerHTML=eur(total());
+}
+function openAddition(){
+  renderAddition();
+  lastFocus=document.activeElement;
+  overlay.classList.add("open"); addition.classList.add("open");
+  document.body.style.overflow="hidden";
+  $("#addBack").focus();
+}
+function closeAddition(){
+  overlay.classList.remove("open"); addition.classList.remove("open");
+  document.body.style.overflow="";
+  if(lastFocus&&lastFocus.focus) lastFocus.focus();
+}
+$("#openAddition").addEventListener("click",openAddition);
+$("#tbAddition").addEventListener("click",openAddition);
+$("#addBack").addEventListener("click",function(){
+  closeAddition();
+  document.getElementById("vitrine").scrollIntoView({behavior:reduced?"auto":"smooth"});
+});
+overlay.addEventListener("click",closeAddition);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&addition.classList.contains("open")) closeAddition();
+  if(e.key==="Tab"&&addition.classList.contains("open")){
+    var f=$$("button,a,input,select",addition).filter(function(el){return el.offsetParent!==null;});
+    if(!f.length) return;
+    var first=f[0], last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+$("#tbTable").addEventListener("click",function(){
+  document.getElementById("table").scrollIntoView({behavior:reduced?"auto":"smooth"});
+});
+function additionText(){
+  var name=$("#fName").value.trim(), when=$("#fWhen").value.trim();
+  var out=["Bonjour Ma Douce !","Je prépare une commande ("+(mode==="place"?"sur place":"à emporter")+") :"];
+  if(!lines.length) out.push("— (table vide pour le moment)");
+  lines.forEach(function(l){
+    var d=[];
+    if(l.id==="coffret") d.push("budget indicatif "+eur(l.budget)+", prix à confirmer");
+    if(l.milk) d.push("lait "+l.milk);
+    if(l.sirop) d.push("sirop");
+    out.push("• "+l.qty+" × "+lineName(l)+(d.length?" ("+d.join(", ")+")":"")+" — "+eur(unitPrice(l)*l.qty));
+  });
+  out.push("Total estimé : "+eur(total()));
+  if(name) out.push("Prénom : "+name);
+  if(when) out.push("Jour/heure souhaités : "+when);
+  out.push("Pouvez-vous me confirmer la disponibilité ? Merci !");
+  return out.join("\n");
+}
+$("#copyAddition").addEventListener("click",function(){
+  var txt=additionText();
+  function done(){ toast("Addition copiée — collez-la dans votre message Instagram."); chime(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallbackCopy(txt,done);});
+  }else fallbackCopy(txt,done);
+});
+function fallbackCopy(txt,done){
+  var ta=document.createElement("textarea");
+  ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); done(); }
+  catch(e){ toast("Copie impossible ici — faites une capture de l'addition."); }
+  ta.remove();
+}
+
+/* ---------- plateaux : flèches, compteur, clavier ---------- */
+var rail=$("#trayRail"), trays=$$(".tray",rail);
+function trayStep(){ return trays.length?trays[0].offsetWidth+18:300; }
+function updateVitCount(){
+  var i=Math.round(rail.scrollLeft/trayStep());
+  i=Math.max(0,Math.min(trays.length-1,i));
+  $("#vitCount").textContent=(i+1)+" / "+trays.length;
+  $("#vitProg").style.width=((i+1)/trays.length*100)+"%";
+}
+rail.addEventListener("scroll",function(){requestAnimationFrame(updateVitCount);},{passive:true});
+$("#trayPrev").addEventListener("click",function(){rail.scrollBy({left:-trayStep(),behavior:reduced?"auto":"smooth"});});
+$("#trayNext").addEventListener("click",function(){rail.scrollBy({left:trayStep(),behavior:reduced?"auto":"smooth"});});
+rail.addEventListener("keydown",function(e){
+  if(e.key==="ArrowRight"){e.preventDefault();rail.scrollBy({left:trayStep(),behavior:reduced?"auto":"smooth"});}
+  if(e.key==="ArrowLeft"){e.preventDefault();rail.scrollBy({left:-trayStep(),behavior:reduced?"auto":"smooth"});}
+});
+updateVitCount();
+
+/* ---------- buée sur la vitrine ---------- */
+var fog=$("#fog"), hint=$("#fogHint"), skip=$("#fogSkip"), glass=$("#glassIn");
+var fogDone=false, fogStarted=false;
+function clearFog(instant){
+  if(fogDone) return; fogDone=true;
+  fog.classList.add("gone"); hint.classList.add("gone"); skip.classList.add("gone");
+  setTimeout(function(){fog.style.display="none";hint.style.display="none";skip.style.display="none";},instant?0:1000);
+}
+skip.addEventListener("click",function(){clearFog(false); rail.focus({preventScroll:true});});
+fog.addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();clearFog(false);}
+});
+function drawFog(){
+  if(reduced||fogStarted) return; fogStarted=true;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  var w=glass.clientWidth, h=glass.clientHeight;
+  fog.width=w*dpr; fog.height=h*dpr;
+  var ctx=fog.getContext("2d"); ctx.scale(dpr,dpr);
+  ctx.fillStyle="rgba(238,247,242,0.86)"; ctx.fillRect(0,0,w,h);
+  for(var i=0;i<260;i++){
+    var x=Math.random()*w, y=Math.random()*h, r=14+Math.random()*70;
+    var g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,"rgba(255,255,255,"+(0.16+Math.random()*0.3)+")");
+    g.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+  }
+  ctx.strokeStyle="rgba(255,255,255,0.5)"; ctx.lineWidth=2; ctx.lineCap="round";
+  for(var j=0;j<26;j++){
+    var sx=Math.random()*w, sy=Math.random()*h*0.5, len=26+Math.random()*90;
+    ctx.beginPath(); ctx.moveTo(sx,sy);
+    ctx.quadraticCurveTo(sx+3,sy+len*0.6,sx,sy+len); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.65)";
+    ctx.beginPath(); ctx.arc(sx,sy+len,3.4,0,7); ctx.fill();
+  }
+  var wiping=false, wiped=0, last=null;
+  function erase(x,y){
+    ctx.globalCompositeOperation="destination-out";
+    var r=64;
+    var g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,"rgba(0,0,0,1)"); g.addColorStop(0.65,"rgba(0,0,0,0.85)"); g.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
+    if(last){
+      var steps=6;
+      for(var s=1;s<steps;s++){
+        var ix=last.x+(x-last.x)*s/steps, iy=last.y+(y-last.y)*s/steps;
+        var gg=ctx.createRadialGradient(ix,iy,0,ix,iy,r);
+        gg.addColorStop(0,"rgba(0,0,0,1)"); gg.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(ix,iy,r,0,7); ctx.fill();
+      }
+    }
+    ctx.globalCompositeOperation="source-over";
+    last={x:x,y:y}; wiped++;
+    hint.style.opacity=Math.max(0,1-wiped/26);
+    if(wiped>34) clearFog(false);
+  }
+  function pos(e){
+    var r=fog.getBoundingClientRect();
+    return {x:e.clientX-r.left, y:e.clientY-r.top};
+  }
+  fog.addEventListener("pointerdown",function(e){wiping=true;last=null;var p=pos(e);erase(p.x,p.y);});
+  fog.addEventListener("pointermove",function(e){if(!wiping)return;var p=pos(e);erase(p.x,p.y);});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+    fog.addEventListener(ev,function(){wiping=false;last=null;});
+  });
+  setTimeout(function(){clearFog(false);},4200);
+}
+if(reduced){ clearFog(true); }
+else if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ drawFog(); io.disconnect(); } });
+  },{threshold:0.25});
+  io.observe(glass);
+  setTimeout(function(){ if(!fogStarted) drawFog(); },2500);
+}else{ drawFog(); }
+window.addEventListener("resize",function(){ if(!fogDone&&fogStarted){ fogStarted=false; drawFog(); } });
+
+render();
+})();
+</script>
+</body>
+</html>
