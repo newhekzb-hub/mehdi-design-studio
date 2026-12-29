@@ -884,15 +884,15 @@
                 <span class="project-card-name">${project.name}</span>
               </div>
             </div>
-            <a class="live-project-btn" href="gallery.html?cat=${index + 1}" aria-label="Our live project — click for more: ${project.name}">Our Live Project — Click for More</a>
+            <a class="live-project-btn" href="gallery.html?cat=${index + 1}&v=20261229b" aria-label="Our live project — click for more: ${project.name}">Our Live Project — Click for More</a>
           </div>
           <div class="project-card-images">
             <div class="project-card-col1">
-              <a class="project-img-link" href="gallery.html?cat=${index + 1}" aria-label="Open ${project.name}"><img src="${project.images.col1[0]}" alt="${project.name} preview 1" loading="lazy" decoding="async" /></a>
-              <a class="project-img-link" href="gallery.html?cat=${index + 1}" aria-label="Open ${project.name}"><img src="${project.images.col1[1]}" alt="${project.name} preview 2" loading="lazy" decoding="async" /></a>
+              <a class="project-img-link" href="gallery.html?cat=${index + 1}&v=20261229b" aria-label="Open ${project.name}"><img src="${project.images.col1[0]}" alt="${project.name} preview 1" loading="lazy" decoding="async" /></a>
+              <a class="project-img-link" href="gallery.html?cat=${index + 1}&v=20261229b" aria-label="Open ${project.name}"><img src="${project.images.col1[1]}" alt="${project.name} preview 2" loading="lazy" decoding="async" /></a>
             </div>
             <div class="project-card-col2">
-              <a class="project-img-link" href="gallery.html?cat=${index + 1}" aria-label="Open ${project.name}"><img src="${project.images.col2}" alt="${project.name} main" loading="lazy" decoding="async" /></a>
+              <a class="project-img-link" href="gallery.html?cat=${index + 1}&v=20261229b" aria-label="Open ${project.name}"><img src="${project.images.col2}" alt="${project.name} main" loading="lazy" decoding="async" /></a>
             </div>
           </div>
         </div>
@@ -1021,7 +1021,7 @@
     handleProjectScale();
   </script>
 <script>
-(function(){function preloadGallery(){['gallery.html?cat=1','gallery.html?cat=2','gallery.html?cat=3','three.module.js','gallery/c1-0.svg','gallery/c2-0.svg','gallery/c3-0.svg'].forEach(function(u){var l=document.createElement('link');l.rel=u.endsWith('.js')?'modulepreload':'prefetch';if(u.endsWith('.svg')){l.rel='preload';l.as='image'}l.href=u;document.head.appendChild(l)});['gallery/c1-0.svg','gallery/c2-0.svg','gallery/c3-0.svg'].forEach(function(u){var i=new Image();i.src=u})}
+(function(){function preloadGallery(){['gallery.html?cat=1&v=20261229b','gallery.html?cat=2&v=20261229b','gallery.html?cat=3&v=20261229b','three.module.js','gallery/c1-0.svg','gallery/c2-0.svg','gallery/c3-0.svg'].forEach(function(u){var l=document.createElement('link');l.rel=u.endsWith('.js')?'modulepreload':'prefetch';if(u.endsWith('.svg')){l.rel='preload';l.as='image'}l.href=u;document.head.appendChild(l)});['gallery/c1-0.svg','gallery/c2-0.svg','gallery/c3-0.svg'].forEach(function(u){var i=new Image();i.src=u})}
 if('requestIdleCallback' in window)requestIdleCallback(preloadGallery,{timeout:400});else setTimeout(preloadGallery,200);
 document.addEventListener('touchstart',preloadGallery,{once:true,passive:true});document.addEventListener('mouseover',preloadGallery,{once:true});})();
 </script>
