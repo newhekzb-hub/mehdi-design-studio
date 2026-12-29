@@ -622,10 +622,10 @@
       <div class="hero-inner">
         <div class="fade-in" style="--fade-y: -20px;" data-delay="0">
           <nav class="navbar">
-            <a href="#about">About</a>
+            <a href="#about" data-scroll-to="about">About</a>
             <a href="#prices" data-open-prices>Prices</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact" data-scroll-contact>Contact</a>
+            <a href="#projects" data-scroll-to="projects">Projects</a>
+            <a href="#contact" data-scroll-to="contact">Contact</a>
           </nav>
         </div>
 
@@ -1033,7 +1033,7 @@ document.addEventListener('touchstart',preloadGallery,{once:true,passive:true});
   hideNetlifyBadge();if('MutationObserver' in window)new MutationObserver(hideNetlifyBadge).observe(document.body,{childList:true});
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,raf=null;
   function animateTo(targetY){if(raf)cancelAnimationFrame(raf);if(reduced){window.scrollTo(0,targetY);return;}var startY=window.scrollY,diff=targetY-startY,duration=Math.min(1500,Math.max(650,Math.abs(diff)*.28)),start=null;function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/duration);window.scrollTo(0,startY+diff*ease(p));if(p<1)raf=requestAnimationFrame(step);}raf=requestAnimationFrame(step);}
-  document.querySelectorAll('[data-scroll-contact]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();if(!section)return;var y=Math.min(section.getBoundingClientRect().top+window.scrollY,document.documentElement.scrollHeight-window.innerHeight);history.pushState(null,'','#contact');animateTo(y);});});
+  document.querySelectorAll('[data-scroll-to]').forEach(function(link){link.addEventListener('click',function(e){e.preventDefault();var target=document.getElementById(link.getAttribute('data-scroll-to'));if(!target)return;var y=Math.max(0,Math.min(target.getBoundingClientRect().top+window.scrollY,document.documentElement.scrollHeight-window.innerHeight));history.pushState(null,'','#'+target.id);animateTo(y);});});
   document.querySelectorAll('[data-scroll-top]').forEach(function(btn){btn.addEventListener('click',function(){history.pushState(null,'','#top');animateTo(0);});});
 })();
 </script>
