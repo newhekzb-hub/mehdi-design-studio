@@ -313,7 +313,7 @@ function show(){
  fb.style.display='block';
 }
 window.addEventListener('error',function(e){if(String(e.message||'').match(/three|WebGL|module/i))setTimeout(show,300)},true);
-setTimeout(show,6000);
+setTimeout(show,9000);document.addEventListener('gallery-failed',function(){setTimeout(show,300)});
 })();
 </script>
 <script type="module">
@@ -411,7 +411,7 @@ const shadowTex = radial('rgba(0,0,0,0.5)', 'rgba(0,0,0,0)', .25);
 const ready = { art: false, fonts: true };
 const loader = new THREE.TextureLoader(); loader.setCrossOrigin('anonymous');
 let loadedArt = 0;
-const printTexs = PRINTS.map((p, i) => { const t = loader.load('gallery/c' + CAT + '-' + i + '.svg', () => { if (++loadedArt >= 3) { ready.art = true; maybeStart(); } }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; return t; });
+let failedArt=0; const printTexs = PRINTS.map((p, i) => { const t = loader.load('gallery/c' + CAT + '-' + i + '.svg', () => { if (++loadedArt >= 3) { ready.art = true; maybeStart(); } }, undefined, () => { if (++failedArt >= 3 && loadedArt < 3) { window.__galleryReady=false; document.dispatchEvent(new Event('gallery-failed')); } }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; return t; });
 
 // label textures
 function labelTex(p) {
@@ -709,7 +709,7 @@ renderBag(false);
 
 /* ---------------- entrance ---------------- */
 
-setTimeout(() => { ready.art = true; maybeStart(); }, 1500); // failsafe
+setTimeout(() => { if (loadedArt >= 1) { ready.art = true; maybeStart(); } }, 4000); // start only when art actually arrived
 let started = false, intro = null;
 const masks = [...document.querySelectorAll('.gui .mask>span'), ...document.querySelectorAll('.nav>*')];
 masks.forEach(el => el.style.opacity = 0);
